@@ -1,0 +1,31 @@
+% !TeX TXS-program:compile = txs:///pdflatex/[-shell-escape]
+% !TeX TXS-program:pdflatex = pdflatex -synctex=1 -interaction=nonstopmode --shell-escape %.tex
+\section{Dealing with Data}\label{sec:dealing_with_data}
+
+\sectiontoc
+
+\subsection{What's the password}\label{subsec:whats_the_password}
+
+En este reto se leyo el codigo contenido en \mintinline{bash}{/challenge/runme} con el comando de \mintinline{bash}{cat}.
+y se obtuvo la contraseña:
+
+\begin{flagbox}{Flag Capturada}
+	pwn.college{McplNQMkIffZj-9f6a1fWR-l2eH.0VO0YDNxwSMycjN4EzW}
+\end{flagbox}
+
+\subsection{\dots and again!}\label{subsec:and_again}
+Lo mismo que en antes \ref{subsec:whats_the_password}.
+\begin{flagbox}{Flag Capturada}
+	pwn.college{otPBBLVy4p0jhw5GpddnVlLtqZY.0FM1YDNxwSMycjN4EzW}
+\end{flagbox}
+
+\subsection{Newline Troubles}\label{subsec:newline_troubles}
+
+En este caso se busca que se inserte el valor de una contraseña sin el salto de linea, ya que cuando se hace enter este tbm viene integrado en el mismo.
+para esto, se paso la contraseña con el comando de \mintinline{bash}{echo -n}.
+
+\begin{flagbox}{Flag Capturada}
+	pwn.college{gORhqLtufjvOdJsNOgQUae2xUPM.0VM1YDNxwSMycjN4EzW}
+\end{flagbox}
+
+\subsection{Reasoning about files}\label{subsec:reasoning_about_files}
