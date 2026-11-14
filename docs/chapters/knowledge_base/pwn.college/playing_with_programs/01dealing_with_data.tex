@@ -29,3 +29,33 @@ para esto, se paso la contraseña con el comando de \mintinline{bash}{echo -n}.
 \end{flagbox}
 
 \subsection{Reasoning about files}\label{subsec:reasoning_about_files}
+
+Esta es otra forma de obtener información, la cual consiste en leerlo desde un archivo de texto.
+
+\begin{codebox}[Bash]{Solución}
+	cat /challenge/runme
+	echo -n "password" > iqvn
+	/challenge/runme
+\end{codebox}
+
+\begin{flagbox}{Flag Capturada}
+	pwn.college{gLS5zGRL50G71ihEXUogHv8DQL-.0lM1YDNxwSMycjN4EzW}
+\end{flagbox}
+
+\subsection{Specifying Filenames}\label{subsec:specifying_filenames}
+
+Una nueva variantes.
+
+En este caso, se esta entregando pasando como primer argumento el nombre del archivo que tiene la información
+
+\begin{codebox}[Bash]{Solución}
+	cat /challenge/runme
+	echo -n "password" > iqvn
+	/challenge/runme iqvn
+\end{codebox}
+
+\begin{flagbox}{Flag Capturada}
+	pwn.college{ciCfws83D1ob1V56tJ6qlUhD2HO.01M1YDNxwSMycjN4EzW}
+\end{flagbox}
+
+\subsection{Binary and Hex Encoding}\label{subsec:binary_and_hex_encoding}
