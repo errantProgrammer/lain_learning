@@ -129,8 +129,95 @@ Ahora con números negativos.
 \end{flagbox}
 
 \subsection{Where the Numbers Ends}\label{subsec:11-05where_the_numbers_ends}
+
+No siempre se llegan número perfectos, este pueden contener caracteres o espacios, que
+no permite realizar la conversión completa o esperada, según la documentación de la función
+\mintinline{C}{atoi} esta se va a parar cuando encuentre un caracter que no sea un número.
+
+\begin{codebox}[ASM]{Solucion}
+	.intel_syntax noprefix
+	.global atoi
+
+	atoi:
+	xor rax, rax
+	xor r8, r8
+
+	movzx rcx, byte ptr [rdi]
+	cmp rcx, 0x2d
+	jne loop
+
+	mov r8 , 1
+	inc rdi
+
+	loop:
+	movzx rcx, byte ptr [rdi]
+
+	sub rcx, 0x30
+	cmp rcx, 9
+	ja apply_sign
+
+	imul rax, 10
+	add rax, rcx
+	inc rdi
+
+	jmp loop
+
+	apply_sign:
+	cmp r8, 1
+	jne done
+	neg rax
+	done:
+	ret
+\end{codebox}
+
+\begin{flagbox}{Flag Capturada}
+	pwn.college{44PShY8ybLoup2BKxJDa54uN2-_.0lN4kDNywSMycjN4EzW}
+\end{flagbox}
 \subsection{A Whole Program}\label{subsec:11-06a_whole_program}
+Ahora se busca convertir lo realizado anteriormente en un resultado ejecutable y que el código de salida
+sea el número convertido de string a interger.
+\begin{codebox}[ASM]{Solución}
+	.intel_syntax noprefix
+	.global _start
+
+	_start:
+	xor rax, rax
+	xor r8, r8
+	mov rdi, [rsp+16]
+
+	movzx rcx, byte ptr [rdi]
+	cmp rcx, 0x2d
+	jne loop
+
+	mov r8 , 1
+	inc rdi
+
+	loop:
+	movzx rcx, byte ptr [rdi]
+	sub rcx, 0x30
+	cmp rcx, 9
+	ja apply_sign
+
+	imul rax, 10
+	add rax, rcx
+	inc rdi
+	jmp loop
+
+	apply_sign:
+	cmp r8, 1
+	jne done
+	neg rax
+	done:
+	mov rdi,rax
+	mov rax, 60
+	syscall
+\end{codebox}
+\begin{flagbox}{Flag Capturada}
+	pwn.college{UZCCjt7_wkgw7GZ6wR1rAUMfriE.01N4kDNywSMycjN4EzW}
+\end{flagbox}
+
 \subsection{A Single Digit, Back to Text}\label{subsec:11-07a_single_digit_back_to_text}
+
 \subsection{Divide and Remainder}\label{subsec:11-08divide_and_remainder}
 \subsection{Drop the Leading Zero}\label{subsec:11-09drop_the_leading_zero}
 \subsection{Integer to String}\label{subsec:11-10integer_to_string}
