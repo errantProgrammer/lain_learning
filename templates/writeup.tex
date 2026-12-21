@@ -1,0 +1,54 @@
+% !TeX program = pdflatex
+% Plantilla base para un writeup de reto / máquina / sala (labs/<plataforma>/<reto>/writeup.tex)
+% Compilar con: make target NAME=<reto>
+\documentclass[../../../main.tex]{subfiles}
+
+\begin{document}
+
+\section{Nombre del Reto}
+\label{sec:<plataforma>:<reto>}
+
+\targetSummary%
+	{Nombre_Objetivo}%
+	{10.10.x.x}%
+	{HackTheBox}%        HackTheBox | TryHackMe | PortSwigger | picoCTF | CTF | pwn.college | ruta de logo
+	{Easy}%              Easy | Medium | Hard | Insane
+	{Linux}%             Linux | Windows | Android
+	{Web, RCE}%          Tags separados por coma
+	{\today}%            Fecha
+	{user_flag_o_unica}% Flag única o User Flag
+	{}%                  Root Flag (dejar vacío si solo hay una flag)
+
+\setchapterimagepath{labs/<plataforma>/<reto>}
+\localtoc
+
+\subsection{Reconocimiento}
+
+\begin{cseccode}[box=terminal, prompt={kali@lab:\~{}\#}]
+nmap -sC -sV -p- --open 10.10.x.x
+\end{cseccode}
+
+\subsection{Vulnerabilidad y Explotación}
+
+\begin{csecbox}[type=vuln, title={Nombre de la Vulnerabilidad}, severity=High]
+	\textbf{Impacto:} Descripción breve del impacto y vector de ataque.
+\end{csecbox}
+
+% Enlazar exploit real guardado en scripts/:
+% \csecInputCode[lang=python, lines, title={exploit.py}]{scripts/exploit.py}
+
+\begin{cseccode}[box=flag, title={Flag Capturada}, status=CAPTURADA]
+flag{ejemplo}
+\end{cseccode}
+
+\subsection{Mitigación y Lecciones Aprendidas}
+
+\begin{csecbox}[type=mitigation]
+	Pasos recomendados para remediar la vulnerabilidad.
+\end{csecbox}
+
+\begin{csecbox}[type=learning]
+	Qué aprendiste en este reto y cómo aplicarlo en el futuro.
+\end{csecbox}
+
+\end{document}

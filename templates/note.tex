@@ -1,0 +1,46 @@
+% !TeX program = pdflatex
+% Plantilla base para un apunte teórico / tema individual (notes/<area>/<NN_tema>/topic.tex)
+% Compilar con: make target NAME=<NN_tema>
+\documentclass[../../../main.tex]{subfiles}
+
+\begin{document}
+
+\section{Título del Tema}
+\label{sec:area:nombre_tema}
+\setCustomHeader{{\color{csecPurple}\faBrain}\ \textbf{Notes}}{Nombre del Área}{\today}
+\setchapterimagepath{notes/<area>/<NN_tema>}
+
+\sectiontoc
+
+\subsection{Concepto Principal}
+
+\begin{csecbox}[type=note, title={Definición}]
+	Resumen claro y conciso del concepto.
+\end{csecbox}
+
+\begin{csecbox}[type=question, title={¿Pregunta guía?}]
+	Pregunta que responde este tema o problema frecuente.
+\end{csecbox}
+
+\begin{csecbox}[type=answer]
+	Explicación técnica directa.
+\end{csecbox}
+
+\subsection{Ejemplo Práctico}
+
+\begin{cseccode}[box=terminal, prompt={user@lab:\~{}\#}]
+echo "Ejemplo de comando"
+\end{cseccode}
+
+% Si hay un script real en scripts/:
+% \csecInputCode[lang=bash, lines, title={demo.sh}]{scripts/demo.sh}
+
+\subsection{Referencias}
+
+\begin{csecbox}[type=source]
+	\begin{itemize}[leftmargin=*]
+		\resourceItem{Docs}{Título del recurso}{\url{https://example.com}}
+	\end{itemize}
+\end{csecbox}
+
+\end{document}
