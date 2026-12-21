@@ -1,0 +1,101 @@
+name: Build & Publish PDFs
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    name: Compile LaTeX PDFs
+    runs-on: ubuntu-latest
+    container:
+      image: ghcr.io/xu-cheng/texlive-full:latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Ensure make and Pygments are available (for Makefile & minted)
+        run: |
+          if ! command -v make >/dev/null 2>&1; then
+            apk add --no-cache make || (apt-get update && apt-get install -y make)
+          fi
+          if ! command -v pygmentize >/dev/null 2>&1; then
+            apk add --no-cache py3-pygments || (apt-get update && apt-get install -y python3-pygments)
+          fi
+          make --version | head -n 1
+          pygmentize -V
+
+      - name: Verify no legacy box environments remain
+        run: |
+          if grep -rnE '\\(begin|end)\{(notebox|infobox|tipbox|warnbox|warningbox|alertbox|mitigationbox|learningbox|sourcebox|vulnbox|flagbox|terminal|codebox|numcodebox|bashbox|pythonbox)\}' labs/ notes/; then
+            echo "::error::Se encontraron entornos legacy sin migrar."
+            exit 1
+          fi
+
+      - name: Compile master document (make all)
+        run: make all
+
+      - name: Compile all discovered areas
+        run: |
+          mkdir -p dist
+          cp build/main.pdf dist/main.pdf
+
+          # Compilar índices globales (notes y labs) si existen
+          for idx in notes labs; do
+            if [ -f "${idx}/_index.tex" ]; then
+              echo "::group::Compilando área global: ${idx}"
+              make area NAME="${idx}"
+              cp "build/${idx}/_index.pdf" "dist/${idx}.pdf"
+              echo "::endgroup::"
+            fi
+          done
+
+          # Compilar dinámicamente todas las subáreas en notes/ y labs/
+          for area_file in notes/*/_area.tex labs/*/_area.tex; do
+            [ -f "$area_file" ] || continue
+            root_dir="$(echo "$area_file" | cut -d/ -f1)"
+            area_name="$(basename "$(dirname "$area_file")")"
+            echo "::group::Compilando área: ${root_dir}/${area_name}"
+            make area NAME="${area_name}"
+            if [ "$root_dir" = "notes" ]; then
+              cp "build/${root_dir}/${area_name}/_area.pdf" "dist/notes_${area_name}.pdf"
+            else
+              cp "build/${root_dir}/${area_name}/_area.pdf" "dist/${area_name}.pdf"
+            fi
+            echo "::endgroup::"
+          done
+
+          echo "=== PDFs generados en dist/ ==="
+          ls -lh dist/
+
+      - name: Upload PDFs as Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: lain_learning-pdfs
+          path: dist/*.pdf
+          retention-days: 30
+
+      - name: Publish PDFs to latest GitHub Release
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: latest
+          name: "Latest Build (PDFs)"
+          body: |
+            PDFs compilados automáticamente desde `main` (`${{ github.sha }}`).
+
+            - **`main.pdf`**: Libro completo (apuntes + labs/writeups).
+            - **`notes.pdf`** / **`notes_*.pdf`**: Apuntes teóricos.
+            - **`labs.pdf`** y **`<plataforma>.pdf`**: Writeups y módulos por plataforma.
+          prerelease: false
+          make_latest: true
+          files: dist/*.pdf

@@ -1,0 +1,342 @@
+\ProvidesPackage{csecboxes}[2026/12/21 Configurable Box and Code API for Cybersecurity Notes by errantprogrammer]
+
+% ================================================================================
+% Dependencias
+% ================================================================================
+\RequirePackage{xcolor}
+\RequirePackage{pgfkeys}
+\RequirePackage{fontawesome5}
+\RequirePackage{minted}
+\RequirePackage[most]{tcolorbox}
+\tcbuselibrary{minted,skins,breakable}
+
+% ================================================================================
+% Colores de respaldo (si csecboxes se usa de forma independiente)
+% ================================================================================
+\providecolor{csecDark}{HTML}{0F172A}
+\providecolor{csecNavy}{HTML}{1E293B}
+\providecolor{csecBorder}{HTML}{CBD5E1}
+\providecolor{csecLight}{HTML}{F8FAFC}
+\providecolor{csecMuted}{HTML}{64748B}
+\providecolor{csecCyan}{HTML}{0284C7}
+\providecolor{csecPurple}{HTML}{7C3AED}
+\providecolor{csecGreen}{HTML}{059669}
+\providecolor{csecOrange}{HTML}{EA580C}
+\providecolor{csecRed}{HTML}{DC2626}
+\providecolor{sevCritical}{HTML}{991B1B}
+\providecolor{sevHigh}{HTML}{DC2626}
+\providecolor{sevMedium}{HTML}{D97706}
+\providecolor{sevLow}{HTML}{2563EB}
+\providecolor{sevInfo}{HTML}{059669}
+\providecolor{colHTB}{HTML}{9FEF00}
+\providecolor{termBg}{HTML}{0D1117}
+\providecolor{termText}{HTML}{C9D1D9}
+\providecolor{termPrompt}{HTML}{58A6FF}
+\providecolor{termDotRed}{HTML}{FF5F56}
+\providecolor{termDotYellow}{HTML}{FFBD2E}
+\providecolor{termDotGreen}{HTML}{27C93F}
+
+% ================================================================================
+% 1. API Configurable de Cajas Semánticas: csecbox
+% ================================================================================
+% Uso:
+%   \begin{csecbox}[type=note] ... \end{csecbox}
+%   \begin{csecbox}[type=question, title={¿Por qué falla el payload?}] ... \end{csecbox}
+%   \begin{csecbox}[type=answer] ... \end{csecbox}
+%   \begin{csecbox}[type=vuln, title={Samba RCE}, severity=Critical] ... \end{csecbox}
+%   \begin{csecbox}[color=csecPurple, icon=\faTerminal, title={Custom}] ... \end{csecbox}
+%
+% Registrar nuevos tipos reutilizables en una sola línea:
+%   \csecDefineBoxType{cheatsheet}{color=csecCyan, icon=\faList, title={Cheatsheet}}
+% ================================================================================
+
+\newif\ifcsecbox@breakable
+\newif\ifcsecbox@solidheader
+
+\pgfkeys{
+	/csecbox/.is family,
+	/csecbox,
+	type/.code=\pgfkeysalso{/csecbox/preset/#1},
+	title/.store in=\csecbox@title,
+	color/.store in=\csecbox@color,
+	bg/.store in=\csecbox@bg,
+	icon/.store in=\csecbox@icon,
+	severity/.store in=\csecbox@severity,
+	breakable/.is if=csecbox@breakable,
+	solid header/.is if=csecbox@solidheader,
+	% Valores por defecto
+	title={Nota},
+	color=csecCyan,
+	bg=,
+	icon=\faInfoCircle,
+	severity=,
+	breakable=true,
+	solid header=false,
+}
+
+\newcommand{\csecDefineBoxType}[2]{%
+	\pgfkeys{/csecbox/preset/#1/.style={#2}}%
+}
+
+% Presets incluidos
+\csecDefineBoxType{note}{color=csecCyan, icon=\faInfoCircle, title={Nota Clave}}
+\csecDefineBoxType{info}{color=csecCyan, icon=\faInfoCircle, title={Información}}
+\csecDefineBoxType{tip}{color=csecGreen, icon=\faLightbulb, title={Pro-Tip}}
+\csecDefineBoxType{warning}{color=sevMedium, icon=\faExclamationTriangle, title={Advertencia}}
+\csecDefineBoxType{alert}{color=sevCritical, icon=\faExclamationCircle, title={Alerta de Seguridad}}
+\csecDefineBoxType{question}{color=csecOrange, icon=\faQuestionCircle, title={Pregunta}}
+\csecDefineBoxType{answer}{color=csecGreen, icon=\faCheckCircle, title={Respuesta}}
+\csecDefineBoxType{mitigation}{color=csecGreen, icon=\faUserShield, title={Medida de Remediación}}
+\csecDefineBoxType{learning}{color=csecPurple, icon=\faGraduationCap, title={Concepto Aprendido}}
+\csecDefineBoxType{source}{color=csecNavy, icon=\faBookOpen, title={Fuentes y Referencias}}
+\csecDefineBoxType{vuln}{color=sevHigh, icon=\faBug, title={Vulnerabilidad}, solid header=true}
+\csecDefineBoxType{custom}{color=csecNavy, icon=\faBookmark, title={Sección}}
+
+\newenvironment{csecbox}[1][]{%
+	\pgfkeys{/csecbox, type=note, #1}%
+	\edef\csecbox@computedbg{\ifx\csecbox@bg\@empty\csecbox@color!5\else\csecbox@bg\fi}%
+	\def\csecbox@fulltitle{%
+		\ifcsecbox@solidheader
+			{\color{white}\csecbox@icon}\hspace{6pt}\textbf{\csecbox@title}%
+			\ifx\csecbox@severity\@empty\else\hfill\severityBadge{\csecbox@severity}\fi
+		\else
+			{\large\color{\csecbox@color}\csecbox@icon}\hspace{6pt}\textbf{\color{csecDark}\csecbox@title}%
+			\ifx\csecbox@severity\@empty\else\hfill\severityBadge{\csecbox@severity}\fi
+		\fi
+	}%
+	\ifcsecbox@solidheader
+		\begin{tcolorbox}[
+			enhanced,
+			\ifcsecbox@breakable breakable,\fi
+			arc=4pt,
+			boxrule=0.9pt,
+			colframe=\csecbox@color,
+			colback=csecLight,
+			colbacktitle=\csecbox@color,
+			coltitle=white,
+			fonttitle=\small\bfseries,
+			top=8pt, bottom=8pt, left=10pt, right=10pt,
+			title={\csecbox@fulltitle}
+		]
+	\else
+		\begin{tcolorbox}[
+			enhanced,
+			\ifcsecbox@breakable breakable,\fi
+			arc=5pt,
+			toprule=0.7pt,
+			bottomrule=0.7pt,
+			rightrule=0.7pt,
+			leftrule=4pt,
+			colframe=\csecbox@color,
+			colback=\csecbox@computedbg,
+			coltitle=csecDark,
+			fonttitle=\normalsize,
+			top=7pt, bottom=7pt, left=10pt, right=10pt,
+			title={\csecbox@fulltitle},
+			attach title to upper={\par\vspace{4pt}{\color{\csecbox@color!35}\hrule height 0.5pt}\vspace{6pt}}
+		]
+	\fi
+}{%
+	\end{tcolorbox}%
+}
+
+% ================================================================================
+% 2. API Configurable de Código, Terminal y Flags: cseccode + \csecInputCode
+% ================================================================================
+% Uso inline:
+%   \begin{cseccode}[lang=bash, title={Escaneo Nmap}] ... \end{cseccode}
+%   \begin{cseccode}[lang=python, lines, title={exploit.py}] ... \end{cseccode}
+%   \begin{cseccode}[box=terminal, prompt={kali@htb:~#}] ... \end{cseccode}
+%   \begin{cseccode}[box=flag, title={User Flag}, status=CAPTURADA] ... \end{cseccode}
+%
+% Uso enlazando scripts reales (fuente única de verdad):
+%   \csecInputCode[lang=python, lines, title={exploit.py}]{scripts/exploit.py}
+% ================================================================================
+
+\newif\ifcseccode@lines
+\newif\ifcseccode@breakable
+
+\pgfkeys{
+	/cseccode/.is family,
+	/cseccode,
+	box/.store in=\cseccode@box,
+	lang/.store in=\cseccode@lang,
+	title/.store in=\cseccode@title,
+	prompt/.store in=\cseccode@prompt,
+	status/.store in=\cseccode@status,
+	icon/.store in=\cseccode@icon,
+	fontsize/.store in=\cseccode@fontsize,
+	lines/.is if=cseccode@lines,
+	breakable/.is if=cseccode@breakable,
+	% Valores por defecto
+	box=code,
+	lang=text,
+	title={},
+	prompt={kali@lab:\~{}\#},
+	status={CAPTURADA},
+	icon=\faCode,
+	fontsize=\footnotesize,
+	lines=false,
+	breakable=true,
+}
+
+% Integración segura con subfiles + minted
+\tcbset{listing file=\jobname.listing}
+\def\tcblisting@write@path{%
+	\ifdefined\import@path\import@path\fi\kvtcb@listingfile%
+}
+\renewenvironment{tcblisting}[1]{%
+	\stepcounter{tcblisting}\edef\thetcblistingcount{\thetcblisting}%
+	\tcb@layer@pushup%
+	\tcb@apply@box@options{capture=minipage,#1}%
+	\begingroup\tcbverbatimwrite{\tcblisting@write@path}%
+}{\endtcbverbatimwrite\endgroup%
+	\tcbinputlisting@core%
+}
+
+% Estilos tcolorbox para cada variante de cseccode
+\tcbset{
+	cseccode/reset/.code={%
+		\pgfkeys{/cseccode,
+			box=code,
+			lang=text,
+			title={},
+			prompt={kali@lab:\~{}\#},
+			status={CAPTURADA},
+			icon=\faCode,
+			fontsize=\footnotesize,
+			lines=false,
+			breakable=true
+		}%
+	},
+	cseccode/set/.code={\pgfkeys{/cseccode, #1}},
+	cseccode/base/.style={
+		enhanced,
+		listing only,
+		listing engine=minted,
+		minted language=\cseccode@lang,
+	},
+	cseccode/style/code/.style={
+		cseccode/base,
+		colback=csecLight,
+		colframe=csecBorder,
+		boxrule=0.8pt,
+		arc=3pt,
+		title={\cseccode@icon\ \textbf{\ifx\cseccode@title\@empty\cseccode@lang\else\cseccode@title\fi}},
+		coltitle=csecDark,
+		colbacktitle=csecBorder!40,
+		fonttitle=\small\bfseries,
+		attach boxed title to top left={yshift=-2mm, xshift=2mm},
+		boxed title style={boxrule=0.4pt, colframe=csecBorder, arc=2pt},
+		top=10pt, bottom=6pt, left=6pt, right=6pt,
+		minted options={
+			fontsize=\cseccode@fontsize,
+			breaklines,
+			autogobble,
+		},
+	},
+	cseccode/style/code/lines/.style={
+		minted options={
+			fontsize=\cseccode@fontsize,
+			breaklines,
+			autogobble,
+			linenos,
+			numbersep=8pt,
+		},
+	},
+	cseccode/style/terminal/.style={
+		cseccode/base,
+		colback=termBg,
+		boxrule=0.8pt,
+		colframe=csecNavy,
+		arc=4pt,
+		top=8pt, bottom=8pt, left=8pt, right=8pt,
+		title={%
+			\tikz[baseline=-0.6ex]{
+				\fill[termDotRed] (0,0) circle (3pt);
+				\fill[termDotYellow] (10pt,0) circle (3pt);
+				\fill[termDotGreen] (20pt,0) circle (3pt);
+			}\hspace{10pt}\textbf{\color{termPrompt}\cseccode@prompt}%
+		},
+		coltitle=csecLight,
+		fonttitle=\bfseries\footnotesize,
+		attach boxed title to top left={xshift=6pt, yshift=-9pt},
+		boxed title style={colback=csecDark, colframe=csecDark, arc=3pt, boxrule=0pt, top=2pt, bottom=2pt, left=4pt, right=4pt},
+		minted options={
+			fontsize=\cseccode@fontsize,
+			breaklines,
+			autogobble,
+			formatcom=\color{termText},
+		},
+	},
+	cseccode/style/flag/.style={
+		cseccode/base,
+		minted language=text,
+		colback=csecDark,
+		boxrule=1pt,
+		colframe=colHTB,
+		arc=3pt,
+		title={\color{white}\faFlag\ \textbf{\ifx\cseccode@title\@empty Flag\else\cseccode@title\fi}\hfill\color{colHTB}\faCheckCircle\ \textsf{\scriptsize\cseccode@status}},
+		coltitle=white,
+		colbacktitle=csecNavy,
+		fonttitle=\small\bfseries,
+		top=8pt, bottom=8pt, left=10pt, right=10pt,
+		minted options={
+			fontsize=\small,
+			breaklines,
+			autogobble,
+			formatcom=\color{colHTB},
+		},
+	},
+	cseccode/apply/.code={%
+		\ifstrequal{\cseccode@box}{terminal}{%
+			\tcbset{cseccode/style/terminal}%
+		}{%
+			\ifstrequal{\cseccode@box}{flag}{%
+				\tcbset{cseccode/style/flag}%
+			}{%
+				\tcbset{cseccode/style/code}%
+				\ifcseccode@lines
+					\tcbset{cseccode/style/code/lines}%
+				\fi
+			}%
+		}%
+		\ifcseccode@breakable
+			\tcbset{breakable}%
+		\fi
+	},
+}
+
+\newtcblisting{cseccode}[1][]{%
+	cseccode/reset,
+	cseccode/set={#1},
+	cseccode/apply,
+}
+
+% Inclusión directa de scripts reales (ej: \csecInputCode[lang=python, lines, title={exploit.py}]{scripts/exploit.py})
+\newcommand{\csecInputCode}[2][]{%
+	\pgfkeys{/cseccode, box=code, lang=text, lines=false, title={\detokenize{#2}}, #1}%
+	\begin{tcolorbox}[
+		enhanced,
+		\ifcseccode@breakable breakable,\fi
+		colback=csecLight,
+		colframe=csecBorder,
+		boxrule=0.8pt,
+		arc=3pt,
+		title={\cseccode@icon\ \textbf{\cseccode@title}},
+		coltitle=csecDark,
+		colbacktitle=csecBorder!40,
+		fonttitle=\small\bfseries,
+		attach boxed title to top left={yshift=-2mm, xshift=2mm},
+		boxed title style={boxrule=0.4pt, colframe=csecBorder, arc=2pt},
+		top=10pt, bottom=6pt, left=6pt, right=6pt
+	]
+	\ifcseccode@lines
+		\inputminted[fontsize=\cseccode@fontsize, breaklines, autogobble, linenos, numbersep=8pt]{\cseccode@lang}{#2}%
+	\else
+		\inputminted[fontsize=\cseccode@fontsize, breaklines, autogobble]{\cseccode@lang}{#2}%
+	\fi
+	\end{tcolorbox}%
+}
+
+\endinput

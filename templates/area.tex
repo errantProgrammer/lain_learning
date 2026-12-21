@@ -1,0 +1,20 @@
+% !TeX program = pdflatex
+% Plantilla base para el índice maestro de un área/plataforma (notes/<area>/_area.tex o labs/<area>/_area.tex)
+% Compilar con: make area NAME=<area>
+\documentclass[../../main.tex]{subfiles}
+
+\begin{document}
+
+\chapter{Nombre del Área}
+\label{chap:<area>}
+\setCustomHeader{{\color{csecCyan}\faFolderOpen}\ \textbf{Área}}{Nombre del Área}{\today}
+
+Breve descripción de los apuntes o retos incluidos en esta área.
+
+\chaptertoc
+
+% Incluye módulos o writeups individuales del área:
+% \subfile{<modulo>/_module}
+% \subfile{<reto>/writeup}
+
+\end{document}

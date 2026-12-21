@@ -1,0 +1,88 @@
+% !TeX program = pdflatex
+% !TeX TXS-program:compile = txs:///pdflatex/[-shell-escape]
+% !TeX TXS-program:pdflatex = pdflatex -synctex=1 -interaction=nonstopmode --shell-escape %.tex
+
+\documentclass[11pt,a4paper,oneside]{report}
+
+\usepackage{cybersec}
+\usepackage{subfiles}
+
+\begin{document}
+
+% ================================================================================
+% Portada Principal
+% ================================================================================
+\begin{titlepage}
+	\begin{tikzpicture}[remember picture,overlay]
+		\fill[csecNavy] (current page.north east) -- ([xshift=-6.5cm]current page.north east) -- ([yshift=-4.2cm]current page.north east) -- cycle;
+		\fill[csecCyan] ([xshift=-6.5cm]current page.north east) -- ([xshift=-6.9cm]current page.north east) -- ([yshift=-4.5cm]current page.north east) -- ([yshift=-4.2cm]current page.north east) -- cycle;
+		\fill[csecNavy] (current page.south west) -- ([xshift=6.5cm]current page.south west) -- ([yshift=4.2cm]current page.south west) -- cycle;
+		\fill[csecCyan] ([xshift=6.5cm]current page.south west) -- ([xshift=6.9cm]current page.south west) -- ([yshift=4.5cm]current page.south west) -- ([yshift=4.2cm]current page.south west) -- cycle;
+		\draw[csecBorder, line width=0.6pt] ([xshift=1.2cm, yshift=-1.2cm]current page.north west) rectangle ([xshift=-1.2cm, yshift=1.2cm]current page.south east);
+	\end{tikzpicture}
+
+	\centering
+	\vspace*{2.8cm}
+
+	{\fontsize{34}{40}\selectfont \textbf{\color{csecDark}CYBERSECURITY}}\par
+	\vspace{0.2cm}
+	{\fontsize{26}{32}\selectfont \color{csecCyan}\textbf{NOTES, LABS \& WRITEUPS}}\par
+	\vspace{1.8cm}
+
+	\begin{tcolorbox}[
+			enhanced,
+			colback=csecLight,
+			colframe=csecBorder,
+			boxrule=0.8pt,
+			arc=5pt,
+			width=0.85\textwidth,
+			top=14pt, bottom=14pt, left=14pt, right=14pt
+		]
+		\centering
+		{\normalsize \textbf{\color{csecDark}Áreas y Plataformas}}\par
+		\vspace{12pt}
+		\platformBadge{pwn.college} \hspace{4pt}
+		\platformBadge{HackTheBox} \hspace{4pt}
+		\platformBadge{TryHackMe} \hspace{4pt}
+		\platformBadge{picoCTF} \hspace{4pt}
+		\platformBadge{PortSwigger}
+	\end{tcolorbox}
+
+	\vfill
+
+	\begin{minipage}{0.75\textwidth}
+		\centering
+		{\Large \textbf{\color{csecDark}errantprogrammer}}\par
+		\vspace{0.3cm}
+		{\footnotesize \color{csecCyan}\textbf{v2.0 (2026)} \quad \color{csecBorder}\textbar\quad \color{csecMuted}\today}
+	\end{minipage}
+	\vspace*{1.2cm}
+\end{titlepage}
+
+% ================================================================================
+% Dashboard e Índice General
+% ================================================================================
+\pagenumbering{roman}
+\pagestyle{fancy}
+\setCustomHeader{{\color{csecCyan}\faChartBar}\ \textbf{Playbook}}{Dashboard de Progreso}{\today}
+
+\section*{Dashboard de Máquinas y Desafíos Resueltos}
+\addcontentsline{toc}{chapter}{Dashboard de Progreso}
+
+\renderDashboard
+
+\cleardoublepage
+\setCustomHeader{{\color{csecCyan}\faList}\ \textbf{Playbook}}{Índice General}{\today}
+\etocsettocdepth{chapter}
+\tableofcontents
+\cleardoublepage
+
+% ================================================================================
+% Contenido Principal
+% ================================================================================
+\pagenumbering{arabic}
+
+\subfile{notes/_index}
+\subfile{labs/_index}
+
+\end{document}
