@@ -28,7 +28,13 @@ lain_learning/
 └── build/                # Salida de PDFs generados (ignorado por Git)
 ```
 
-> Los PDFs compilados no se versionan en Git (`*.pdf` y `build/` están en `.gitignore`).
+> Los PDFs compilados no se versionan en Git (`*.pdf` y `build/` están en `.gitignore`). Se compilan y publican automáticamente mediante **GitHub Actions** en el Release `latest`:
+> - [📘 Libro completo (`main.pdf`)](https://github.com/errantProgrammer/lain_learning/releases/download/latest/main.pdf)
+> - [🧠 Apuntes teóricos (`notes.pdf`)](https://github.com/errantProgrammer/lain_learning/releases/download/latest/notes.pdf)
+> - [🧪 Labs y writeups (`labs.pdf`)](https://github.com/errantProgrammer/lain_learning/releases/download/latest/labs.pdf)
+> - [🎓 pwn.college (`pwn_college.pdf`)](https://github.com/errantProgrammer/lain_learning/releases/download/latest/pwn_college.pdf)
+> - [🟩 Hack The Box (`hackthebox.pdf`)](https://github.com/errantProgrammer/lain_learning/releases/download/latest/hackthebox.pdf)
+> - [🚩 CTF (`ctf.pdf`)](https://github.com/errantProgrammer/lain_learning/releases/download/latest/ctf.pdf)
 
 ---
 
