@@ -27,11 +27,11 @@ Ahora, este no es el único parámetro que requiere la instrucción
 esta el texto y cuantos caracteres vamos a leer. Similar a como sería una
 función en C:
 
-\begin{codebox}[C]{Ejemplo de la función write}
+\begin{cseccode}[lang=C, title={Ejemplo de la función write}]
 	write(file_descriptor, memory address, number_of_characters_to_write)
 	# Ejemplo de su uso
 	write(1, memory address,10)
-\end{codebox}
+\end{cseccode}
 
 Ahora, por estándar, esto de aquí ya esta definido:
 
@@ -41,17 +41,17 @@ Ahora, por estándar, esto de aquí ya esta definido:
 	\item El tercer parámetro siempre será \textit{\textbf{rdx}}.
 \end{itemize}
 
-\begin{codebox}[ASM]{}
+\begin{cseccode}[lang=ASM, title={}]
 	mov rax , 1
 	mov rdi , 1
 	mov rsi , [rsp + 16]
 	mov rdx , 1
 	syscall
-\end{codebox}
+\end{cseccode}
 
-\begin{flagbox}{Flag Capturada}
+\begin{cseccode}[box=flag, title={Flag Capturada}]
 	pwn.college{MkMD83Ee-aMqL23-gYH-nLVAcvF.QXwUTN2wSMycjN4EzW}
-\end{flagbox}
+\end{cseccode}
 
 \subsection{Chaining Syscalls}\label{subsec:chaining_syscalls}
 
@@ -60,7 +60,7 @@ En el código anterior, si lo compilamos y ejecutamos, vamos a ver que el
 programa se detiene, para que se no bloquee, se tiene que agregar la llamada
 de salida.
 
-\begin{codebox}[ASM]{}
+\begin{cseccode}[lang=ASM, title={}]
 	mov rax , 1
 	mov rdi , 1
 	mov rsi , [rsp + 16]
@@ -69,11 +69,11 @@ de salida.
 	mov rax , 60
 	mov rdi , 42
 	syscall
-\end{codebox}
+\end{cseccode}
 
-\begin{flagbox}{Flag Capturada}
+\begin{cseccode}[box=flag, title={Flag Capturada}]
 	pwn.college{k3RvbIqmOS-vpMk7rE2EgfBpya-.QXxUTN2wSMycjN4EzW}
-\end{flagbox}
+\end{cseccode}
 
 \subsection{Writing String}\label{subsec:writing_string}
 
@@ -81,7 +81,7 @@ Práctica para poder leer, más de un solo caracter, ya que en el ejemplo del
 capitulo \ref{subsec:writing_output}, es para un solo digito, en este caso
 solo se tendría que cambiar el valor de \textit{\textbf{rdx}}
 
-\begin{codebox}[ASM]{}
+\begin{cseccode}[lang=ASM, title={}]
 	mov rax , 1
 	mov rdi , 1
 	mov rsi , [rsp + 16]
@@ -90,19 +90,19 @@ solo se tendría que cambiar el valor de \textit{\textbf{rdx}}
 	mov rax , 60
 	mov rdi , 42
 	syscall
-\end{codebox}
+\end{cseccode}
 
-\begin{flagbox}{Flag Capturada}
+\begin{cseccode}[box=flag, title={Flag Capturada}]
 	pwn.college{g79tV7cz1AjIFS6t816QBs5NXqM.01NzEDMxwSMycjN4EzW}
-\end{flagbox}
+\end{cseccode}
 
 \subsection{Reading Data}\label{subsec:reading_data}
 
 Ahora para poder leer, vamos a usar de ejemplo como es en el lenguaje C.
 
-\begin{codebox}[C]{Reading syscall}
+\begin{cseccode}[lang=C, title={Reading syscall}]
 	read(0,some_address,5)
-\end{codebox}
+\end{cseccode}
 
 En este caso, como vemos a partir de \textit{some\_address} se va a empezar a
 a rellenar, hasta leer los primeros 5 caracteres del texto.
@@ -118,7 +118,7 @@ a rellenar, hasta leer los primeros 5 caracteres del texto.
 +-------------------+----------+
 \end{verbatim}
 Aquí un ejemplo de su como sería leer, e imprimir un texto de 128 caracteres:
-\begin{codebox}[ASM]{}
+\begin{cseccode}[lang=ASM, title={}]
 	mov rax , 0
 	mov rdi , 0
 	mov rsi , rsp
@@ -133,11 +133,11 @@ Aquí un ejemplo de su como sería leer, e imprimir un texto de 128 caracteres:
 	mov rax , 60
 	mov rdi , 42
 	syscall
-\end{codebox}
+\end{cseccode}
 
-\begin{flagbox}{Flag Capturada}
+\begin{cseccode}[box=flag, title={Flag Capturada}]
 	pwn.college{8hX8fIcaF2n1GfRHFQCGNA0JmKl.0FNwUTNxwSMycjN4EzW}
-\end{flagbox}
+\end{cseccode}
 
 \subsection{Reading Exactly}\label{subsec:reading_exactly}
 
@@ -148,7 +148,7 @@ puede tener el texto que vamos a leer.
 La funcion \textit{\textbf{read}}, nos regresa el valor de la cantidad de
 caracteres que realmente a leído, y este se almacena en \textit{\textbf{rax}}.
 
-\begin{codebox}[ASM]{}
+\begin{cseccode}[lang=ASM, title={}]
 	mov rax , 0
 	mov rdi , 0
 	mov rsi , rsp
@@ -164,27 +164,27 @@ caracteres que realmente a leído, y este se almacena en \textit{\textbf{rax}}.
 	mov rax , 60
 	mov rdi , 42
 	syscall
-\end{codebox}
+\end{cseccode}
 
-\begin{flagbox}{Flag Capturada}
+\begin{cseccode}[box=flag, title={Flag Capturada}]
 	pwn.college{8tnm880ONdKT9_M4-W93McmxZWn.0VM4ATNywSMycjN4EzW}
-\end{flagbox}
+\end{cseccode}
 
 \subsection{Opening Files}\label{subsec:opening_files}
 
 Para abrir un archivo, que se encuentre en algun lugar de nuestro disco, vamos
 a necesitar acceso a dicho archivo, para esto necesitamos abrirlo.
 
-\begin{codebox}[C]{Open file}
+\begin{cseccode}[lang=C, title={Open file}]
 	open("/flag",0) # 0 default read-only
-\end{codebox}
+\end{cseccode}
 
 Ahora similar a la función \textit{\textbf{read}}, la función \textit{\textbf{open}}
 nos esta devolviendo un valor en \textit{\textbf{rax}}, el cual contiene
 el \textit{\textbf{fd}} del archivo que acabamos de leer, y se tiene que usar
 este de aquí para poder leer el archivo.
 
-\begin{codebox}[ASM]
+\begin{cseccode}[lang=ASM, title={}]
 	mov rax, 2
 	mov rdi, [rsp+16]
 	mov rsi, 0
@@ -205,16 +205,16 @@ este de aquí para poder leer el archivo.
 	mov rax, 60
 	mov rdi, 42
 	syscall
-\end{codebox}
+\end{cseccode}
 
-\begin{infobox}[Nota Informativa]
+\begin{csecbox}[type=info, title={Nota Informativa}]
 	En este caso, se esta pasando la dirección del archivo, como parametro,por eso es que se lee
 	desde \textit{\textbf{rsp + 16}}.
-\end{infobox}
+\end{csecbox}
 
-\begin{flagbox}{Flag Capturada}
+\begin{cseccode}[box=flag, title={Flag Capturada}]
 	pwn.college{UYeD1OtcieFHPjdDycMVcs0l_aj.0VM0czMywSMycjN4EzW}
-\end{flagbox}
+\end{cseccode}
 
 \subsection{Hardcoding the Filename}\label{subsec:hardcoding_the_filename}
 
@@ -222,7 +222,7 @@ En el caso anterio \ref{subsec:opening_files}, pasamos el valor del
 archivo como parametros, pero si queremos pasar el nombre de un archivo fijo,
 sería de la siguiente manera.
 
-\begin{codebox}[ASM]
+\begin{cseccode}[lang=ASM, title={}]
 	.intel_syntax noprefix
 
 	mov BYTE PTR [rsp], '/'
@@ -252,11 +252,11 @@ sería de la siguiente manera.
 	mov rax, 60
 	mov rdi, 42
 	syscall
-\end{codebox}
+\end{cseccode}
 
-\begin{flagbox}{Flag Capturada}
+\begin{cseccode}[box=flag, title={Flag Capturada}]
 	pwn.college{ksqeBnvOJWvAvIls3V_A_gdsD9k.0lM0czMywSMycjN4EzW}
-\end{flagbox}
+\end{cseccode}
 
 \subsection{RIP - Relative Strings}\label{subsec:rip_relative_strings}
 
@@ -269,14 +269,14 @@ Por lo que, en el código ensamblador, se puede contener bytes que no esten
 destinados a ejecutarse, estos serían colocados después de la llamada al
 sistema \textbf{\textit{exit}}.
 
-\begin{codebox}[ASM]{Ejemplo de bits adicionales}
+\begin{cseccode}[lang=ASM, title={Ejemplo de bits adicionales}]
 	_start:
 	...
 	mov rax, 60
 	syscall
 	path:
 	.asciz "/flag"
-\end{codebox}
+\end{cseccode}
 
 En este caso, la directiva \textbf{\textit{.asciz}} va a contener los bytes de
 la cadena, junto con el 0 de la termincación.
@@ -287,13 +287,13 @@ Esto era factible en programas anteriores, donde los programas siempre se
 cargaban en la misma dirección de memoria, por lo que se podría escribir
 esto de aquí:
 
-\begin{codebox}[ASM]{}
+\begin{cseccode}[lang=ASM, title={}]
 	_start:
 	...
 	mov rdi, path
 	path:
 	.asciz "/flag"
-\end{codebox}
+\end{cseccode}
 
 Esto de aquí no funciona, porque ahora los programas con compilados por un tema
 de seguridad, lo que impide conocer en que parte de la memoria es que se
@@ -304,14 +304,14 @@ Para esto de aquí, se creo el
 El puntero de instrucción \textbf{\textit{rip}}, va a contener la dirección
 de la siguiente instrucción que se ejecutará en la CPU.
 
-\begin{codebox}[ASM]{}
+\begin{cseccode}[lang=ASM, title={}]
 	_start:
 	...
 	mov rdi, [rip+path]
 	...
 	path:
 	.asciz "/flag"
-\end{codebox}
+\end{cseccode}
 
 Esto último presenta el problema que el valor de \textbf{\textit{rdi}}, va a ser \textbf{\textit{"/flag"}},
 no la dirección de memoria donde este esta almacenado, para esto se
@@ -321,16 +321,16 @@ La instrucción \textbf{\textit{lea}}\textit{(Load Effective Address)}, permitie
 que se haga referencia a que la CPU calcula todas las operacoines necesarias,
 como sumar un desplamazamiento al puntero de instrucción.
 
-\begin{codebox}[ASM]{}
+\begin{cseccode}[lang=ASM, title={}]
 	_start:
 	...
 	lea rdi, [rip+path]
 	...
 	path:
 	.asciz "/flag"
-\end{codebox}
+\end{cseccode}
 
-\begin{codebox}[ASM]{Solución del problema}
+\begin{cseccode}[lang=ASM, title={Solución del problema}]
 	.intel_syntax noprefix
 
 	mov rax, 2
@@ -356,8 +356,8 @@ como sumar un desplamazamiento al puntero de instrucción.
 
 	path:
 	.asciz "/flag"
-\end{codebox}
+\end{cseccode}
 
-\begin{flagbox}{Flag Capturada}
+\begin{cseccode}[box=flag, title={Flag Capturada}]
 	pwn.college{c45qx3vAQJ53UI51AOM6qFuPtYE.01N3ATNywSMycjN4EzW}
-\end{flagbox}
+\end{cseccode}

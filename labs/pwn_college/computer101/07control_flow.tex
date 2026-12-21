@@ -17,10 +17,10 @@ este compara 2 valores restando el segundo operando del primero.
 El valor de dicha resta, no se almacena en ningún lugar al que se pueda
 acceder directamente, este actualiza las \textbf{\textit{flag}} internas de la CPU.
 
-\begin{codebox}[ASM]{Ejemplo}
+\begin{cseccode}[lang=ASM, title={Ejemplo}]
 	cmp rdi, 42             ; Se comprar un valor inmediato
 	cmp QWORD PTR [rsp], 42 ; tambien se puede comparar direcciones de memoria
-\end{codebox}
+\end{cseccode}
 
 Esto de aquí, calcula internamente \( rdi - 42 \) y la CPU estable un bit
 especial llamado \textbf{\textit{Zero Flag(ZF)}}, en caso de que la resta
@@ -29,25 +29,25 @@ sea \( 0 \) el valor de \textbf{\textit{ZF}} es \( 1 \), caso contrario va a tom
 Con lo anteriormente mencionado x86 nos proporciona una familia de instrucciones
 que escriben \( 0 \) o \( 1 \) en un destino de 1 byte.
 
-\begin{codebox}[ASM]{}
+\begin{cseccode}[lang=ASM, title={}]
 	setz dil
-\end{codebox}
+\end{cseccode}
 
 Esto comprueba el valor de  \textbf{\textit{ZF}}, y lo escribe en \textbf{\textit{dil}}.
 Y a su vez, \textbf{\textit{setnz(Set if Not Zero)}} que hace lo contrario.
 
 Recordar que \textbf{\textit{dil}} son los primeros \( 8 \) bits menos significativos
 del registro \textbf{\textit{rdi}}.
-\begin{codebox}[ASM]{Solución del Problema}
+\begin{cseccode}[lang=ASM, title={Solución del Problema}]
 	.intel_syntax noprefix
 	cmp QWORD PTR [rsp], 42
 	setz dil
 	mov rax, 60
 	syscall
-\end{codebox}
-\begin{flagbox}{Flag Capturada}
+\end{cseccode}
+\begin{cseccode}[box=flag, title={Flag Capturada}]
 	pwn.college{s9M8ey0NvS8aym8WgNaOwwTzosR.01M0czMywSMycjN4EzW}
-\end{flagbox}
+\end{cseccode}
 
 \subsection{Comparing Characters} \label{subsec:comparing_characters}
 
@@ -57,18 +57,18 @@ pasado como parámetro \textbf{\textit{argv[1]}}. Y como vimos en el capitulo an
 podemos solo utilizar el valor de un solo byte (\mintinline{ASM}{BYTE PTR [rax]}), y con esto podemos realizar
 comparaciones de un solo caracter.
 
-\begin{codebox}[ASM]{Solución}
+\begin{cseccode}[lang=ASM, title={Solución}]
 	.intel_syntax noprefix
 	mov rax, [rsp + 16]
 	cmp BYTE PTR [rax], 'p'
 	setz dil
 	mov rax, 60
 	syscall
-\end{codebox}
+\end{cseccode}
 
-\begin{flagbox}{Flag Capturada}
+\begin{cseccode}[box=flag, title={Flag Capturada}]
 	pwn.college{EK0Xt5rxYiy5yQWdKCGSVY3dSbL.0FN0czMywSMycjN4EzW}
-\end{flagbox}
+\end{cseccode}
 
 \subsection{Conditional Control Flow } \label{subsec:conditional_control_flow}
 
@@ -106,24 +106,24 @@ Aquí una tabla resumen:
 	\label{tab:saltos_asm}
 \end{table}
 
-\begin{codebox}[ASM]{}
+\begin{cseccode}[lang=ASM, title={}]
 	cmp BYTE PTR [rax], 'p'
 	jne fail
-\end{codebox}
+\end{cseccode}
 
 \textbf{\textit{fail}} es una \textbf{label}, estas no son una instrucción de máquina, sino como indicador para que el CPU
 sepa a que parte tiene que saltar para continuar con la ejecución.
 
-\begin{codebox}[ASM]{}
+\begin{cseccode}[lang=ASM, title={}]
 	fail:
 	mov rdi, 1
 	mov rax, 60
 	syscall
-\end{codebox}
+\end{cseccode}
 
 En caso de que no se origine el salto, va a continuar con la ejecución normal.
 
-\begin{codebox}[ASM]{Ejemplo de uso}
+\begin{cseccode}[lang=ASM, title={Ejemplo de uso}]
 	main:
 	[load and compare]
 	jne fail          ←;jump to fail if NOT equal
@@ -137,9 +137,9 @@ En caso de que no se origine el salto, va a continuar con la ejecución normal.
 	mov rdi, 1
 	mov rax, 60
 	syscall
-\end{codebox}
+\end{cseccode}
 
-\begin{codebox}[ASM]{Solución del problema}
+\begin{cseccode}[lang=ASM, title={Solución del problema}]
 	.intel_syntax noprefix
 	mov rax, [rsp + 16]
 	cmp BYTE PTR [rax], 'p'
@@ -153,17 +153,17 @@ En caso de que no se origine el salto, va a continuar con la ejecución normal.
 	mov rdi,1
 	mov rax,60
 	syscall
-\end{codebox}
+\end{cseccode}
 
-\begin{flagbox}{Flag Capturada}
+\begin{cseccode}[box=flag, title={Flag Capturada}]
 	pwn.college{QZ9khdqQojrEPg_83_78vJ54Ecc.0VN0czMywSMycjN4EzW}
-\end{flagbox}
+\end{cseccode}
 
 
 \subsection{Comparing  Strings} \label{subsec:comparing_strings}
 
 Para poder comparar string, se tiene que comparar letra por letra:
-\begin{codebox}[ASM]{}
+\begin{cseccode}[lang=ASM, title={}]
 	mov rax, [rsp + 16]
 
 	cmp BYTE PTR [rax], 'Y'
@@ -174,27 +174,27 @@ Para poder comparar string, se tiene que comparar letra por letra:
 
 	cmp BYTE PTR [rax+2], 'S'
 	jne fail
-\end{codebox}
-\begin{flagbox}{Flag Capturada}
+\end{cseccode}
+\begin{cseccode}[box=flag, title={Flag Capturada}]
 	pwn.college{w_w8UjT_9EaU1ildN9bT0-Y5gF9.0lN0czMywSMycjN4EzW}
-\end{flagbox}
+\end{cseccode}
 
 \subsection{Reverse the Password} \label{subsec:reverse_the_password}
 
 Este desafio busca recordar los temas anteriores, como el \mintinline{bash}{objdump}, y lo que hemos visto
 anteriormennte para la comparación de caracteres y el poder leer código en \textbf{\textit{ASM}}.
 
-\begin{infobox}[Consideraciones]
+\begin{csecbox}[type=info, title={Consideraciones}]
 	Al momento de realizar comparaciones, tambien se puede hacer con el valor en hexadecimal su valor en ASCII a comparar
 
-	\begin{codebox}[ASM]{Comparacion con valor en hexadecimal}
+	\begin{cseccode}[lang=ASM, title={Comparacion con valor en hexadecimal}]
 		cmp BYTE PTR [rax], 0x70 ; 0x70 = 112 = 'p'
-	\end{codebox}
-\end{infobox}
+	\end{cseccode}
+\end{csecbox}
 
-\begin{flagbox}{Flag Capturada}
+\begin{cseccode}[box=flag, title={Flag Capturada}]
 	pwn.college{wNjWDbSIItWSvndFqwZshHkx8O-.01N0czMywSMycjN4EzW}
-\end{flagbox}
+\end{cseccode}
 
 \subsection{Conditionals Without Conditionals} \label{subsec:conditionals_without_conditionals}
 
@@ -203,12 +203,12 @@ en vez de tener una secuencia de condicionales, una detrás de otra.
 
 Si desamblamos un programa vamos a ver algo así:
 
-\begin{codebox}[ASM]{}
+\begin{cseccode}[lang=ASM, title={}]
 	mov    rax, 0                    ; zero out rax
 	mov    al, BYTE PTR [rcx]        ; load the character into the low byte of rax
 	mov    rax, [rax*8+0x1234000]    ; load a stored address from the jump table at 0x1234000
 	jmp    rax                       ; jump to it
-\end{codebox}
+\end{cseccode}
 
 En este caso, el valor de \textbf{0x1234000}, representa la dirección donde se encuentra la
 tabla de saltos.
@@ -219,15 +219,15 @@ En este problema, nos piden:
 	\item Con el GDB detectar cual es la dirección correcta a la que tiene que saltar para que salga existosamente.
 	\item calcular el valor correcto, con la siguiente formula \( \text{Índice} = \frac{\text{Dirección Slot}-\text{Dirección Base}}{8} \)
 \end{enumerate}
-\begin{flagbox}{Flag Capturada}
+\begin{cseccode}[box=flag, title={Flag Capturada}]
 	pwn.college{QuJcHz6h6ZmYjOh93E_-XKn_J3b.0FO0czMywSMycjN4EzW}
-\end{flagbox}
+\end{cseccode}
 
 \subsection{Recognizing Loops} \label{subsec:recognizing_loops}
 
 Un blucle(\textit{loop}) es una secuencia de instrucciones que vuelve atrás para repetirse.
 
-\begin{codebox}[ASM]{Ejemplo de un bucle}
+\begin{cseccode}[lang=ASM, title={Ejemplo de un bucle}]
 	loop:
 	mov    al, BYTE PTR [rsi]       ; load next password character
 	cmp    al, BYTE PTR [rdi]       ; compare against next argv[1] character
@@ -237,7 +237,7 @@ Un blucle(\textit{loop}) es una secuencia de instrucciones que vuelve atrás par
 	inc    rdi                      ; **inc**rement rdi to advance to next argv[1] character
 	inc    rsi                      ; **inc**rement rsi to advance to next password character
 	jmp    loop                     ; jump back to the top — repeat!
-\end{codebox}
+\end{cseccode}
 
 En este caso, la instrucción de nuestro interés es la de \mintinline{asm}{jmp}, puesto que
 este siempre va a saltar de forma incondicional.
@@ -251,9 +251,9 @@ En este problema, nos piden:
 	\item Traducir la contraseña escrita en formato hexadecimal, a codigo ASCII cada caracter.
 \end{enumerate}
 
-\begin{flagbox}{Flag Capturada}
+\begin{cseccode}[box=flag, title={Flag Capturada}]
 	pwn.college{0Ae7WQpSJ7pA143bEe4QwhsamaT.0VO0czMywSMycjN4EzW}
-\end{flagbox}
+\end{cseccode}
 
 \subsection{Writing Loops} \label{subsec:writing_loops}
 
@@ -264,7 +264,7 @@ Todo bucle necesita 3 elementos:
 	\item Cuánto se ha avanzando.
 	\item Cuál es la condición de salida.
 \end{enumerate}
-\begin{codebox}[ASM]{}
+\begin{cseccode}[lang=ASM, title={}]
 	.intel_syntax noprefix
 	mov rsi, [rsp + 16]
 	xor rdi, rdi
@@ -279,11 +279,11 @@ Todo bucle necesita 3 elementos:
 	sucess:
 	mov rax, 60
 	syscall
-\end{codebox}
+\end{cseccode}
 
-\begin{flagbox}{Flag Capturada}
+\begin{cseccode}[box=flag, title={Flag Capturada}]
 	pwn.college{kGPHs9T6Bo2idpKHvjEQsY42zj9.0lNyQTNywSMycjN4EzW}
-\end{flagbox}
+\end{cseccode}
 
 \subsection{Writing From a Shared Library} \label{subsec:writing_from_a_shared_library}
 
@@ -300,12 +300,12 @@ Para poder acceder al código de la librería, vamos a utilizar la instrucción
 siguiente instrucción tras la instrucción call, para que sirva de dirección de retorno
 y saltamos a \mintinline{ASM}{<target>}.
 
-\begin{codebox}[ASM]{}
+\begin{cseccode}[lang=ASM, title={}]
 	.intel_syntax nonprefix
 	.global solve
 	solve:
 	<your code, ending in an exit syscall>
-\end{codebox}
+\end{cseccode}
 
 La línea \mintinline{ASM}{.global solve}, va a exponer nuestro código para
 que otros programas puedan utilizar dicha función.
@@ -313,10 +313,10 @@ que otros programas puedan utilizar dicha función.
 Ahora para poder compilar nuestra biblioteca compartida, se va a usar la bandera
 \mintinline{bash}{-shared}, con el comando \mintinline{bash}{ld}, de la siguiente forma:
 
-\begin{codebox}[ASM]{}
+\begin{cseccode}[lang=ASM, title={}]
 	as -o your-solve.o your-solve.s
 	ld -shared -o your-solve.so your-solve.o
-\end{codebox}
+\end{cseccode}
 
 Ahora para poder pasar los parámetros a la función, se tiene que seguir
 las convenciones de llamada(\textbf{\textit{calling convention}}).
@@ -342,7 +342,7 @@ las convenciones de llamada(\textbf{\textit{calling convention}}).
 	\caption{ Calling conventions en asm x86  }\label{tab:calling_convention_x86}
 \end{table}
 
-\begin{codebox}[ASM]{Solución}
+\begin{cseccode}[lang=ASM, title={Solución}]
 	.intel_syntax noprefix
 	.global solve
 
@@ -356,11 +356,11 @@ las convenciones de llamada(\textbf{\textit{calling convention}}).
 	mov rdi, 0
 	mov rax, 60
 	syscall
-\end{codebox}
+\end{cseccode}
 
-\begin{flagbox}{Flag Capturada}
+\begin{cseccode}[box=flag, title={Flag Capturada}]
 	pwn.college{czNSI3Wb6ITRsHns0b4elyvyfC4.0FN1kDNywSMycjN4EzW}
-\end{flagbox}
+\end{cseccode}
 
 \subsection{Returning a Value} \label{subsec:returning_a_value}
 
@@ -371,18 +371,18 @@ Al realizar esto de aquí, termina nuestro programa, pero no regresa el control 
 para que se pueda realizar eso de ahí, se hace uso de la llamada al sistema \mintinline{ASM}{ret}.
 
 En la convención de llamada de Linux x86-64, el valor de retorno se almacena en \mintinline{ASM}{rax}.
-\begin{codebox}[ASM]{Solución}
+\begin{cseccode}[lang=ASM, title={Solución}]
 	.intel_syntax noprefix
 	.global solve
 
 	solve:
 	mov rax, rdi
 	ret
-\end{codebox}
+\end{cseccode}
 
-\begin{flagbox}{Flag Capturada}
+\begin{cseccode}[box=flag, title={Flag Capturada}]
 	pwn.college{YN5HsO6b9fLKQ2xnlOQ3Xuhap7L.0VN1kDNywSMycjN4EzW}
-\end{flagbox}
+\end{cseccode}
 
 \subsection{Calling Through a Pointer} \label{subsec:calling_through_a_pointer}
 
@@ -390,23 +390,23 @@ Para este caso, se esta pasando la ubicación de la función a llamar, en el reg
 \mintinline{ASM}{rdi}, y dicha ubicación es un valor de 64 bits que nos indica la
 ubicación de un framgento de código en la memoria.
 
-\begin{codebox}[ASM]{}
+\begin{cseccode}[lang=ASM, title={}]
 	.intel_syntax noprefix
 	.global solve
 	solve:
 	call rdi
 	ret
-\end{codebox}
+\end{cseccode}
 
-\begin{flagbox}{Flag Capturada}
+\begin{cseccode}[box=flag, title={Flag Capturada}]
 	pwn.college{sOlh7rNWQ3zTmxtLr38hoQqTUtR.0lN1kDNywSMycjN4EzW}
-\end{flagbox}
+\end{cseccode}
 \subsection{Calling Through a Pointer with an Argument} \label{subsec:calling_through_a_pointer_with_an_argument}
 En este desafio, el valor de \mintinline{ASM}{rdi}, contiene el valor
 de la función, y a la vez si queremos pasar un valor a la función, este va a seguir
 el las convenciones de llamada.
 
-\begin{codebox}[ASM]{}
+\begin{cseccode}[lang=ASM, title={}]
 	.intel_syntax noprefix
 	.global solve
 	solve:
@@ -414,11 +414,11 @@ el las convenciones de llamada.
 	mov rdi, 1337
 	call rax
 	ret
-\end{codebox}
+\end{cseccode}
 
-\begin{flagbox}{Flag Capturada}
+\begin{cseccode}[box=flag, title={Flag Capturada}]
 	pwn.college{MLa5ffWiEMfwwHnZtH81on1VqGd.01N1kDNywSMycjN4EzW}
-\end{flagbox}
+\end{cseccode}
 
 \subsection{Saving Caller - Saved Registers} \label{subsec:saving_caller_saved_registers}
 
@@ -436,7 +436,7 @@ responsable de preservar los datos al invocar la función.
 	      llamadas pueden modificarlos, pero deben restablecerlos a su estado original.
 	      En x86-64, estos son \mintinline{ASM}{rbx, rbp, r12, r13, r14 y r15}.
 \end{itemize}
-\begin{codebox}[ASM]{Solución}
+\begin{cseccode}[lang=ASM, title={Solución}]
 	.intel_syntax noprefix
 	.global solve
 
@@ -465,10 +465,10 @@ responsable de preservar los datos al invocar la función.
 
 	call rsi
 	ret
-\end{codebox}
-\begin{flagbox}{Flag Capturada}
+\end{cseccode}
+\begin{cseccode}[box=flag, title={Flag Capturada}]
 	pwn.college{kJ2f8vc_wNmA_iDpjBMeWLfv8Cr.0FM4kDNywSMycjN4EzW}
-\end{flagbox}
+\end{cseccode}
 
 \subsection{Saving Callee - Saved Registers} \label{subsec:saving_callee_saved_registers}
 
@@ -476,7 +476,7 @@ Ya has practicado con los registros guardados por el llamante y ahora veremos lo
 
 La regla es: cuando tu función quiera utilizar estos registros, guárdalos (push) al entrar en tu función y restáuralos (pop) antes de llamar a ret.
 
-\begin{codebox}[ASM]{Solución}
+\begin{cseccode}[lang=ASM, title={Solución}]
 	.intel_syntax noprefix
 	.global solve
 
@@ -503,9 +503,9 @@ La regla es: cuando tu función quiera utilizar estos registros, guárdalos (pus
 	pop rbp
 	pop rbx
 	ret
-\end{codebox}
+\end{cseccode}
 
-\begin{flagbox}{Flag Capturada}
+\begin{cseccode}[box=flag, title={Flag Capturada}]
 	pwn.college{UlHPPFUtUyQeov-6iT9TeCx0MLT.0VM4kDNywSMycjN4EzW}
-\end{flagbox}
+\end{cseccode}
 

@@ -67,9 +67,9 @@ Al momento de ejecutarse, la pila tiene este aspecto:
 \end{tabular}
 \endgroup
 
-\begin{flagbox}{Flag Capturada}
+\begin{cseccode}[box=flag, title={Flag Capturada}]
 	pwn.college{wtu3_OlESb6TzTa1PtIXgZ9ZjUS.0FO1kDNywSMycjN4EzW}
-\end{flagbox}
+\end{cseccode}
 
 \subsection{Loading Stale Stack Data}\label{subsec:10-02loading_stale_stack_data}
 
@@ -82,9 +82,9 @@ quedan obsoletos, esto por un tema de eficiencia.
 Cuando los datos que quedan son confidenciales, omitir ese borrado puede convertirse en una
 vulnerabilidad.
 
-\begin{flagbox}{Flag Capturada}
+\begin{cseccode}[box=flag, title={Flag Capturada}]
 	pwn.college{AZKP7tCbsW41IyFS_Zzsf4hgHU2.0lN2ITNywSMycjN4EzW}
-\end{flagbox}
+\end{cseccode}
 
 \subsection{Stealing Stale Stack Data}\label{subsec:10-03stealing_stale_stack_data}
 
@@ -94,9 +94,9 @@ En este reto, nos pide que llamemos a la función \textit{read\_flag}, y luego i
 \textbf{\textit{stdout}} los bytes obsoletos de la flag provenientes del marco de la función
 llamada.
 
-\begin{flagbox}{Flag Capturada}
+\begin{cseccode}[box=flag, title={Flag Capturada}]
 	pwn.college{EVdjOB2CbkZqndmuAe6SpseIdZF.01NzITNywSMycjN4EzW}
-\end{flagbox}
+\end{cseccode}
 
 \subsection{Reserving Your Own Frame}\label{subsec:10-04reserving_your_own_frame}
 
@@ -116,9 +116,9 @@ Solo se tiene que considerar 3 cosas:
 	\item Se tiene que devolver rsp a su posición original antes de retornar.
 \end{enumerate}
 
-\begin{flagbox}{Flag Capturada}
+\begin{cseccode}[box=flag, title={Flag Capturada}]
 	pwn.college{kz_F2pbSUCr4BskErhXacY_APsE.0FOzITNywSMycjN4EzW}
-\end{flagbox}
+\end{cseccode}
 
 \subsection{Using Your Own Frame}\label{subsec:10-05using_your_own_frame}
 
@@ -126,9 +126,9 @@ En este desafio se buscando presentar que hagas uso de la pila que limpiaste par
 luego poder hacer comparaciones, con un tamaño específico de la pila
 y contar la cantidad de repetidos, buena forma depoder prácticar lo aprendiendo anteriormente.
 
-\begin{flagbox}{Flag Capturada}
+\begin{cseccode}[box=flag, title={Flag Capturada}]
 	pwn.college{UP2DMXRmvENtSlQ66pSI2CeQvbg.0FO1ATNywSMycjN4EzW}
-\end{flagbox}
+\end{cseccode}
 
 \subsection{Environment Variables on the Stack}\label{subsec:10-06environment_variables_on_the_stack}
 
@@ -172,9 +172,9 @@ Tenemos que tener en cuenta 2 cosas:
 	      apunta a la cadena que comienza con el nombre de la primavera variable de entorno.
 \end{enumerate}
 
-\begin{flagbox}{Flag Capturada}
+\begin{cseccode}[box=flag, title={Flag Capturada}]
 	pwn.college{ojwZQyw-5GHLbcGlvJvvBkPjVoq.0VO1kDNywSMycjN4EzW}
-\end{flagbox}
+\end{cseccode}
 
 \subsection{Aligning the Stack Through the Environment}\label{subsec:10-07aligning_the_stack_through_the_environment}
 
@@ -195,16 +195,16 @@ ver en qué dirección quiere que esté argv[0]. A continuación, ejecútalo de 
 con exactamente una variable de entorno, con el número justo de «x» en su valor,
 para desplazar argv[0] a esa dirección.
 
-\begin{flagbox}{Flag Capturada}
+\begin{cseccode}[box=flag, title={Flag Capturada}]
 	pwn.college{MJBRs_d5qvHMMNSEeGFr-lcTxPo.0FM2kDNywSMycjN4EzW}
-\end{flagbox}
+\end{cseccode}
 
 \subsection{Aligning the Stack Through GDB}\label{subsec:10-08aligning_the_stack_through_gdb}
 Lo que pasa cuando se utilizar el \textbf{GDB}, para poder ver la ejecución del programa, este agrega también
 su propias variables de entorno, lo que hace que se desplace los valores que estemos buscando, de su ejecución real.
-\begin{flagbox}{Flag Capturada}
+\begin{cseccode}[box=flag, title={Flag Capturada}]
 	pwn.college{kHCjlIvv0sMt8fykwU-tc1seOW2.0VM2kDNywSMycjN4EzW}
-\end{flagbox}
+\end{cseccode}
 
 \subsection{Aligning the Stack Through GDB, Generalized}\label{subsec:10-09aligning_the_stack_through_gdb_generalized}
 
@@ -216,6 +216,6 @@ entre tu configuración local y el sistema de destino que se está analizando.
 Para poder controlar el entorno donde se esta ejecutando el sistema, se puede usar el comando
 \mintinline{BASH}{env -i}, y a su vez, se le puede agregar variables de entorno según lo necesitemos.
 \mintinline{BASH}{env -i PWN=COLLEGE /program}
-\begin{flagbox}{Flag Capturada}
+\begin{cseccode}[box=flag, title={Flag Capturada}]
 	pwn.college{sL6P3pTXJWED5Re8Dq2jM5dA2Oz.0lM2kDNywSMycjN4EzW}
-\end{flagbox}
+\end{cseccode}

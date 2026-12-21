@@ -13,13 +13,13 @@ Vamos a usar unas de las herramientas más comunes, que es \mintinline{bash}{obj
 	\item \mintinline{bash}{-M intel}: Es para escoger la sintaxis a la cual le vamos a realizar disassembling.
 \end{itemize}
 
-\begin{codebox}[bash]{}
+\begin{cseccode}[lang=bash, title={}]
 	objdump -d -M intel /tmp/your_program
-\end{codebox}
+\end{cseccode}
 
 Y vamos a tener una salida similar a esta de aquí:
 
-\begin{codebox}[bash]{}
+\begin{cseccode}[lang=bash, title={}]
 	hacker@dojo:~$ objdump -d -M intel /tmp/your-program
 
 	/tmp/your-program:     file format elf64-x86-64
@@ -32,7 +32,7 @@ Y vamos a tener una salida similar a esta de aquí:
 	401007: 48 c7 c7 00 00 00 00  mov    rdi,0
 	40100e: 48 c7 c0 3c 00 00 00  mov    rax,0x3c
 	401015: 0f 05                 syscall
-\end{codebox}
+\end{cseccode}
 
 \begin{figure}[!ht]
 	\centering
@@ -45,20 +45,20 @@ Y vamos a tener una salida similar a esta de aquí:
 Con el programa \mintinline{bash}{strace} nos permite poder ver las llamadas a syscall, que
 realiza un programa.
 
-\begin{codebox}[bash]{}
+\begin{cseccode}[lang=bash, title={}]
 	hacker@dojo:~$ strace /tmp/your-program
 		execve("/tmp/your-program", ["/tmp/your-program"], 0x7ffd48ae28b0 /* 53 vars */) = 0
 		exit(42)                                         = ?
 		+++ exited with 42 +++
 		hacker@dojo:~$
-\end{codebox}
+\end{cseccode}
 
 En este caso, vemos que al momento de ejecutar \mintinline{bash}{strace}, nos muestra la
 ejecución de los syscall, en un formato parecido a las funciones en C.
 
-\begin{codebox}[C]{}
+\begin{cseccode}[lang=C, title={}]
 	system_call(parameter, parameter, parameter, ... )
-\end{codebox}
+\end{cseccode}
 
 Donde los \mintinline{C}{parameter} son los valores que se le manda a ejecutar.
 
@@ -68,9 +68,9 @@ GDB = GNU Debugger
 
 Ejecución del GDB:
 
-\begin{codebox}[bash]{}
+\begin{cseccode}[lang=bash, title={}]
 	gdb /path/to/file
-\end{codebox}
+\end{cseccode}
 
 \subsection{Quitting GDB}\label{subsec:quitting_gdb}
 

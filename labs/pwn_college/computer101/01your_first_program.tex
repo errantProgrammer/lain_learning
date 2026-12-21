@@ -78,9 +78,9 @@ donde contamos con 16 registros de propósito general, como \mintinline{asm}{rax
 
 Almacenar un valor a un registro:
 
-\begin{codebox}[ASM]{}
+\begin{cseccode}[lang=ASM, title={}]
 	mov rax, 60
-\end{codebox}
+\end{cseccode}
 
 \subsection{Your First Syscall}\label{subsec:your_first_syscall}
 
@@ -97,11 +97,11 @@ finalizar.
 Este código pasa por el registro \mintinline{asm}{rdx}, el cual indica cuál es dicho
 código.
 
-\begin{codebox}[ASM]{}
+\begin{cseccode}[lang=ASM, title={}]
 	mov rdx, 42
 	mov rax, 60
 	syscall
-\end{codebox}
+\end{cseccode}
 
 \subsection{Building Executable}\label{subsec:building_executable}
 
@@ -112,18 +112,18 @@ La directiva \mintinline{asm}{.intel_syntax noprefix}, es usada para indicar que
 de escritura es el de Intel y no queremos usar prefijos especiales para cada
 instrucción.
 
-\begin{codebox}[ASM]{}
+\begin{cseccode}[lang=ASM, title={}]
 	.intel_syntax noprefix
 	mov rdi, 42
 	mov rax, 60
 	syscall
-\end{codebox}
+\end{cseccode}
 
 \subsection{Moving Between Registers}\label{subsec:moving_between_registers}
 
-\begin{codebox}[ASM]{}
+\begin{cseccode}[lang=ASM, title={}]
 	.intel_syntax noprefix
 	mov rdi, rsi
 	mov rax, 60
 	syscall
-\end{codebox}
+\end{cseccode}

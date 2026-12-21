@@ -15,24 +15,24 @@ entiendas el código que se esta ejecutando y que no solo se queda en la parte d
 también puede aparecer operaciones matemáticas, como la suma que se realiza con la instrucción
 \mintinline{ASM}{add}
 
-\begin{codebox}[ASM]{Ejemplo de la suma}
+\begin{cseccode}[lang=ASM, title={Ejemplo de la suma}]
 	mov rax, 0x60
 	add rax, 0x12 ; rax = 0x72
-\end{codebox}
-\begin{flagbox}{Flag Capturada}
+\end{cseccode}
+\begin{cseccode}[box=flag, title={Flag Capturada}]
 	pwn.college{kGkiieY2KzlxL5LxWrBrkf1k4dH.0FM1czMywSMycjN4EzW}
-\end{flagbox}
+\end{cseccode}
 
 
 \subsection{Reverse the Reverse}\label{subsec:reverse_the_reverse}
 Ahora le toca a la resta(\mintinline{ASM}{sub})
-\begin{codebox}[ASM]{Ejemplo de la resta}
+\begin{cseccode}[lang=ASM, title={Ejemplo de la resta}]
 	mov rax, 0x60
 	sub rax, 0x12 ; rax = 0x4E
-\end{codebox}
-\begin{flagbox}{Flag Capturada}
+\end{cseccode}
+\begin{cseccode}[box=flag, title={Flag Capturada}]
 	pwn.college{MB_YpNVKQ7p-ZgFcSeAnoaG7ahe.0VM1czMywSMycjN4EzW}
-\end{flagbox}
+\end{cseccode}
 \subsection{Dealing with Bitwise Operations}\label{subsec:dealing_with_bitwise_operations}
 
 Una nueva instrucción son las de las operaciones de \textbf{\textit{bitwisie}}, en estas
@@ -48,9 +48,9 @@ donde el resultado es \( 1 \), solo si uno de los 2 valores tiene un \( 1 \).
 	\end{tabular}
 \end{center}
 
-\begin{flagbox}{Flag Capturada}
+\begin{cseccode}[box=flag, title={Flag Capturada}]
 	pwn.college{04o4alkjz9byl-KK7KojlrvcCXt.0lM1czMywSMycjN4EzW}
-\end{flagbox}
+\end{cseccode}
 
 \subsection{Even or Odd}\label{subsec:even_or_odd}
 
@@ -69,9 +69,9 @@ si este es 0 es par, caso contrario sería impar; después de haberle hecho \( a
 	\end{tabular}
 \end{center}
 
-\begin{flagbox}{Flag Capturada}
+\begin{cseccode}[box=flag, title={Flag Capturada}]
 	pwn.college{Ax-u-gyMQoU-ebrcdAbOEPQgLWF.0VM1ATNywSMycjN4EzW}
-\end{flagbox}
+\end{cseccode}
 
 \subsection{Masking Bits}\label{subsec:masking_bits}
 
@@ -87,9 +87,9 @@ por lo tanto, podemos decidir quedarnos con los valores que deseamos.
 	\end{tabular}
 \end{center}
 
-\begin{flagbox}{Flag Capturada}
+\begin{cseccode}[box=flag, title={Flag Capturada}]
 	pwn.college{kPbD58Xkw5Mmbpmgk7eUvsLBcXv.0lM1ATNywSMycjN4EzW}
-\end{flagbox}
+\end{cseccode}
 
 \subsection{Lowercase a String}\label{subsec:lowercase_a_string}
 
@@ -111,9 +111,9 @@ específicos sin modificar el resto.
 	\caption{Ejemplo, convierte una letra mayúscula y su equivalente en minúscula.}\label{tab:convert_lowercase_to_upper_case}
 \end{table}
 
-\begin{flagbox}{Flag Capturada}
+\begin{cseccode}[box=flag, title={Flag Capturada}]
 	pwn.college{orAEAgx62AkaNJefpZAiWGqX8V_.01M1ATNywSMycjN4EzW}
-\end{flagbox}
+\end{cseccode}
 
 \subsection{Uppercase a String}\label{subsec:uppercase_a_string}
 
@@ -128,9 +128,9 @@ Ahora si queremos realizar el proceso inverso, solo debemos de apagar el 5to bit
 	\end{tabular}
 \end{center}
 
-\begin{flagbox}{Flag Capturada}
+\begin{cseccode}[box=flag, title={Flag Capturada}]
 	pwn.college{gb18fpa-9kZI1IXHqvrxvIWZWHn.0FN1ATNywSMycjN4EzW}
-\end{flagbox}
+\end{cseccode}
 
 \subsection{Swap Case}\label{subsec:swap_case}
 
@@ -149,9 +149,9 @@ y viceversa.
 	\end{tabular}
 \end{center}
 
-\begin{flagbox}{Flag Capturada}
+\begin{cseccode}[box=flag, title={Flag Capturada}]
 	pwn.college{QB2ZvqReJ8AwwW0GdPiB6BEKrRL.0VN1ATNywSMycjN4EzW}
-\end{flagbox}
+\end{cseccode}
 
 \subsection{Texto - Bit Shifting}\label{subsec:texto_bit_shifting}
 
@@ -166,16 +166,16 @@ Esto se realiza con la instrucción \mintinline{ASM}{shl rax, n}.
 
 Donde n, es el valor con el cual se multiplica \( 2^n \).
 
-\begin{flagbox}{Flag Capturada}
+\begin{cseccode}[box=flag, title={Flag Capturada}]
 	pwn.college{kvOpXurIOOXIPl2zNl_B89Uxrcj.0lN1ATNywSMycjN4EzW}
-\end{flagbox}
+\end{cseccode}
 
 \subsection{Shifting Right}\label{subsec:shifting_right}
 Esto se realiza con la instrucción \mintinline{ASM}{shr rax, n}.
 Donde n, es el valor con el cual se divide \( 2^n \).
-\begin{flagbox}{Flag Capturada}
+\begin{cseccode}[box=flag, title={Flag Capturada}]
 	pwn.college{cfXl6s6CMbBorRzEjhvzf_Kx3Yp.01N1ATNywSMycjN4EzW}
-\end{flagbox}
+\end{cseccode}
 
 \subsection{Texto - Guide: Reading Stored Data in GDB}\label{subsec:texto_guide_reading_a_stored_data_in_gdb}
 
@@ -189,9 +189,9 @@ la dirección en tiempo de ejecución de una cadena almacenada. En lugar de busc
 cada byte secreto como un valor inmediato dentro de un cmp, recorre el código
 paso a paso hasta que un registro apunte a la cadena almacenada y, a continuación, examina esa dirección como una cadena:
 
-\begin{codebox}[ASM]{}
+\begin{cseccode}[lang=ASM, title={}]
 	(gdb) x/s $rsi
-\end{codebox}
+\end{cseccode}
 
 
 \subsection{Loops on Data}\label{subsec:loops_on_data}
@@ -210,6 +210,6 @@ Hay varias opciones para encontrarla:
 	\item Utilizar `objdump -s -j .rodata /challenge/reverse-me` para volcar el contenido sin procesar de la sección .rodata.
 \end{itemize}
 
-\begin{flagbox}{Flag Capturada}
+\begin{cseccode}[box=flag, title={Flag Capturada}]
 	pwn.college{AMjHJFHfLcynFDzkhyu3aoXf8fW.01M1czMywSMycjN4EzW}
-\end{flagbox}
+\end{cseccode}

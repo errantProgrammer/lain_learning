@@ -98,13 +98,13 @@ Cuando tenemos un valor pequeños se copia en un registro más grande, ya sea co
 	\item en caso de ser con signo, se completa con \( 0xff \)
 \end{itemize}
 
-\begin{codebox}[ASM]{Ejemplo}
+\begin{cseccode}[lang=ASM, title={Ejemplo}]
 	movsx rax, BYTE PTR [rdi]
-\end{codebox}
+\end{cseccode}
 
-\begin{flagbox}{Flag Capturada}
+\begin{cseccode}[box=flag, title={Flag Capturada}]
 	pwn.college{Usl3_X2rxpybRnMEdg3QKPujgYD.0FO3ATNywSMycjN4EzW}
-\end{flagbox}
+\end{cseccode}
 
 \subsection{Litte-Endian Bytes}\label{subsec:litte_endian_bytes}
 Esta sección busca poner a prueba lo aprendido y utiliza una nueva instrucción, para poder cargar
@@ -113,9 +113,9 @@ un \textbf{QWORD} con la instrucción \mintinline{ASM}{movabs}.
 Ya que un \mintinline{ASM}{mov} normal solo copia los 32 bits, pero con \mintinline{ASM}{movabs},
 vamos a estar pasando los 64 bits.
 
-\begin{flagbox}{Flag Capturada}
+\begin{cseccode}[box=flag, title={Flag Capturada}]
 	pwn.college{s2JCuuYszW9MKQG8WFMrqLdbwEV.0VM0ATNywSMycjN4EzW}
-\end{flagbox}
+\end{cseccode}
 \subsection{Qword by Qword}\label{subsec:qword_by_qword}
 
 Si bien podemos tener un máximo de 8 caracters almacenados, en un \textbf{QWORD},
@@ -173,9 +173,9 @@ y luego otro \mintinline{ASM}{mov rsi, [rdi + 8]; 0x504f4e4d4c4b4a49}.
 Así pues, para reconstruir un valor más largo: mantén las palabras cuádruples
 en el orden en que las recibes, pero invierte el orden de los bytes dentro de cada una.
 
-\begin{flagbox}{Flag Capturada}
+\begin{cseccode}[box=flag, title={Flag Capturada}]
 	pwn.college{kcC8Wxt3QAJTSSfPPCsO8a0bnOP.0lM0ATNywSMycjN4EzW}
-\end{flagbox}
+\end{cseccode}
 
 \subsection{Dword by Dword}\label{subsec:dword_by_dword}
 
@@ -186,9 +186,9 @@ Por ejemplo , si \mintinline{ASM}{rdi} a punta a la memoria q contiene estos val
 pasa a los registros \mintinline{ASM}{esi, edx}, estos tendrían los siguiente valores \( 0x44332211 \) y \( 0x88776655 \) respectivamente
 
 
-\begin{flagbox}{Flag Capturada}
+\begin{cseccode}[box=flag, title={Flag Capturada}]
 	pwn.college{EKih6ki-vv_nq6tzkmC3JU6Y0ct.01M0ATNywSMycjN4EzW}
-\end{flagbox}
+\end{cseccode}
 
 \subsection{Word by Word}\label{subsec:word_by_word}
 
@@ -197,17 +197,17 @@ Cuando se lee una palabra, se intercambian sus dos bytes; las palabras se mantie
 en el orden de las direcciones. (Y en una lectura de un solo byte no hay nada que intercambiar,
 por lo que los bytes individuales nunca necesitan corrección de endianidad).
 
-\begin{flagbox}{Flag Capturada}
+\begin{cseccode}[box=flag, title={Flag Capturada}]
 	pwn.college{Qzj9-W0xDgq6uCYPruerxxOnQo4.0FN0ATNywSMycjN4EzW}
-\end{flagbox}
+\end{cseccode}
 \subsection{Bytes by Bytes}\label{subsec:bytes_by_bytes}
 Y aquí está la clave. Un solo byte no tiene ningún orden que invertir, por lo que
 los valores inmediatos son los caracteres, que ya están en orden: 0x41 es simplemente «A».
 Dieciséis comparaciones de bytes y sin necesidad alguna de corregir el endianismo.
 
-\begin{flagbox}{Flag Capturada}
+\begin{cseccode}[box=flag, title={Flag Capturada}]
 	pwn.college{QMWGdiuJfVL5j_dUt82O52ZQ0Eh.0VN0ATNywSMycjN4EzW}
-\end{flagbox}
+\end{cseccode}
 
 \subsection{Cracking a Struct}\label{subsec:cracking_a_struct}
 
@@ -215,9 +215,9 @@ Este sirve de ejemplo, donde lo que busca es que en código real de un programa,
 pasa por suele trabajarse así, suelen ser \textit{structs}, y aquí se esta realizando
 un ejemplo de como sería si se trabajase con alguna de estas.
 
-\begin{flagbox}{Flag Capturada}
+\begin{cseccode}[box=flag, title={Flag Capturada}]
 	pwn.college{Afr8ZSVIZlY8xfSx9FmvfLAX0PE.0lN0ATNywSMycjN4EzW}
-\end{flagbox}
+\end{cseccode}
 \subsection{Scrambled Struct}\label{subsec:scrambled_struct}
 
 En este caso a comparacion del anterio \ref{subsec:cracking_a_struct} el orden
@@ -225,6 +225,6 @@ en que se encuentran en memoria no garantiza que estén en un orden y el orden e
 las comparaciones no tiene nada que ver en como está realmente los bytes en memoria.
 
 Ahora se tiene que leer su desplazamiento a partir de la carga \mintinline{ASM}{[rdi + X]}.
-\begin{flagbox}{Flag Capturada}
+\begin{cseccode}[box=flag, title={Flag Capturada}]
 	pwn.college{kuRnS0h1TPqyxufEcfKfJRNnDVt.01N0ATNywSMycjN4EzW}
-\end{flagbox}
+\end{cseccode}

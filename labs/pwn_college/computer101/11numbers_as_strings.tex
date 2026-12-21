@@ -11,23 +11,23 @@ sino como 5 bits en formato \textit{ASCII}, y para poder convertir un texto a n�
 se suele usar la función \mintinline{C}{atoi}.
 
 En el código \textit{ASCII}, el valor de \( 0 \) es \( 0x30 \), \( 1 \) es \( 0x31 \) \dots \( 9 \) es \( 0x39 \)
-\begin{codebox}[ASM]{SOlution}
+\begin{cseccode}[lang=ASM, title={SOlution}]
 	.intel_syntax noprefix
 	.global atoi_digit
 	atoi_digit:
 	movzx rax, BYTE PTR [rdi]
 	sub rax, 0x30
 	ret
-\end{codebox}
-https://youtube.com/shorts/ADbXNFYlePI?si=Lng4NcVHgYMD_Jge
-\begin{flagbox}{Flag Capturada}
+\end{cseccode}
+\url{https://youtube.com/shorts/ADbXNFYlePI?si=Lng4NcVHgYMD_Jge}
+\begin{cseccode}[box=flag, title={Flag Capturada}]
 	pwn.college{sK0lkWe8HVPu1pm3kLYL05j9bHo.0lM4kDNywSMycjN4EzW}
-\end{flagbox}
+\end{cseccode}
 \subsection{Two Digits}\label{subsec:11-02two_digits}
 
 Bueno ahora con 2 dígitos.
 
-\begin{codebox}[ASM]{Solucion}
+\begin{cseccode}[lang=ASM, title={Solucion}]
 	.intel_syntax noprefix
 	.global atoi_digit
 	.global atoi
@@ -53,13 +53,13 @@ Bueno ahora con 2 dígitos.
 	add rax, rcx
 
 	ret
-\end{codebox}
+\end{cseccode}
 
-\begin{flagbox}{Flag Capturada}
+\begin{cseccode}[box=flag, title={Flag Capturada}]
 	pwn.college{wo_I1U54BVUXOJFPIR19DZ84Dsl.01M4kDNywSMycjN4EzW}
-\end{flagbox}
+\end{cseccode}
 \subsection{String to Integer}\label{subsec:11-03string_to_integer}
-\begin{codebox}[ASM]{Solucion}
+\begin{cseccode}[lang=ASM, title={Solucion}]
 	.intel_syntax noprefix
 	.global atoi
 
@@ -80,15 +80,15 @@ Bueno ahora con 2 dígitos.
 
 	done:
 	ret
-\end{codebox}
-\begin{flagbox}{Flag Capturada}
+\end{cseccode}
+\begin{cseccode}[box=flag, title={Flag Capturada}]
 	pwn.college{MPBk374KBZ9ZuG8Lf_z-Jifc1Tw.0FN4kDNywSMycjN4EzW}
-\end{flagbox}
+\end{cseccode}
 \subsection{Negative Numbers}\label{subsec:11-04negative_numbers}
 
 Ahora con números negativos.
 
-\begin{codebox}[ASM]{Solucion}
+\begin{cseccode}[lang=ASM, title={Solucion}]
 	.intel_syntax noprefix
 	.global atoi
 
@@ -122,11 +122,11 @@ Ahora con números negativos.
 	multi_negative:
 	imul rax, -1
 	ret
-\end{codebox}
+\end{cseccode}
 
-\begin{flagbox}{Flag Capturada}
+\begin{cseccode}[box=flag, title={Flag Capturada}]
 	pwn.college{QMhD2L9sERZdiJ8Tm39hK4_FSYA.0VN4kDNywSMycjN4EzW}
-\end{flagbox}
+\end{cseccode}
 
 \subsection{Where the Numbers Ends}\label{subsec:11-05where_the_numbers_ends}
 
@@ -134,7 +134,7 @@ No siempre se llegan número perfectos, este pueden contener caracteres o espaci
 no permite realizar la conversión completa o esperada, según la documentación de la función
 \mintinline{C}{atoi} esta se va a parar cuando encuentre un caracter que no sea un número.
 
-\begin{codebox}[ASM]{Solucion}
+\begin{cseccode}[lang=ASM, title={Solucion}]
 	.intel_syntax noprefix
 	.global atoi
 
@@ -168,15 +168,15 @@ no permite realizar la conversión completa o esperada, según la documentación
 	neg rax
 	done:
 	ret
-\end{codebox}
+\end{cseccode}
 
-\begin{flagbox}{Flag Capturada}
+\begin{cseccode}[box=flag, title={Flag Capturada}]
 	pwn.college{44PShY8ybLoup2BKxJDa54uN2-_.0lN4kDNywSMycjN4EzW}
-\end{flagbox}
+\end{cseccode}
 \subsection{A Whole Program}\label{subsec:11-06a_whole_program}
 Ahora se busca convertir lo realizado anteriormente en un resultado ejecutable y que el código de salida
 sea el número convertido de string a interger.
-\begin{codebox}[ASM]{Solución}
+\begin{cseccode}[lang=ASM, title={Solución}]
 	.intel_syntax noprefix
 	.global _start
 
@@ -211,10 +211,10 @@ sea el número convertido de string a interger.
 	mov rdi,rax
 	mov rax, 60
 	syscall
-\end{codebox}
-\begin{flagbox}{Flag Capturada}
+\end{cseccode}
+\begin{cseccode}[box=flag, title={Flag Capturada}]
 	pwn.college{UZCCjt7_wkgw7GZ6wR1rAUMfriE.01N4kDNywSMycjN4EzW}
-\end{flagbox}
+\end{cseccode}
 
 \subsection{A Single Digit, Back to Text}\label{subsec:11-07a_single_digit_back_to_text}
 
