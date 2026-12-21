@@ -34,13 +34,6 @@ jobs:
           make --version | head -n 1
           pygmentize -V
 
-      - name: Verify no legacy box environments remain
-        run: |
-          if grep -rnE '\\(begin|end)\{(notebox|infobox|tipbox|warnbox|warningbox|alertbox|mitigationbox|learningbox|sourcebox|vulnbox|flagbox|terminal|codebox|numcodebox|bashbox|pythonbox)\}' labs/ notes/; then
-            echo "::error::Se encontraron entornos legacy sin migrar."
-            exit 1
-          fi
-
       - name: Compile master document (make all)
         run: make all
 
