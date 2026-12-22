@@ -1,0 +1,236 @@
+% !TeX program = pdflatex
+
+\documentclass[../../../main.tex]{subfiles}
+
+\begin{document}
+
+\section{Communication in a Connected World}
+\label{sec:networking_basics:01_communication_in_a_connected_world}
+
+\setCustomHeader{{\color{csecPurple}\faBrain}\ \textbf{Notes}}{01 Communication in a Connected World}{\today}
+\setchapterimagepath{notes/cisco_academy/networking_basics}
+
+\sectiontoc
+
+\subsection{Introduction}\label{subsec:nb01:introduction}
+
+\subsubsection{Webster -- Why Should I Take this Module?}
+
+Una introducción para motivar a empezar el curso y comprender cómo nos conectamos en un mundo en red.
+
+\subsubsection{What Will I Learn in this Module?}
+
+\begin{csecbox}[type=learning, title={Objetivos del Módulo}]
+	\begin{tabularx}{\textwidth}{@{} >{\bfseries}p{0.34\textwidth} X @{}}
+		\toprule
+		\rowcolor{csecDark}
+		\textbf{\color{white}Topic Title} & \textbf{\color{white}Topic Objective}            \\
+		\midrule
+		Network Types                     & Explain the concept of a network.                \\
+		\midrule
+		Data Transmission                 & Describe network data.                           \\
+		\midrule
+		Bandwidth and Throughput          & Explain network transmission speed and capacity. \\
+		\bottomrule
+	\end{tabularx}
+\end{csecbox}
+
+\subsection{Network Types}\label{subsec:nb01:network_types}
+
+\subsubsection{Video -- Welcome to the World of Networking}
+
+Un video de introducción por parte de Rick Graziani, profesor de redes.
+
+\subsubsection{Everything is Online}
+
+La importancia de Internet radica en cómo cada día es más usado; cuando nos referimos a ``internet'', no hablamos de un lugar físico, sino del espacio lógico donde buscamos y/o compartimos información.
+
+\subsubsection{Who Owns ``The Internet''?}
+
+\begin{csecbox}[type=note, title={Propiedad de Internet}]
+	Nadie es propietario de Internet: es una gran colección de redes interconectadas que utilizan estándares comunes.
+\end{csecbox}
+
+\subsubsection{Local Networks}
+
+Las redes locales tienen distintos tamaños, desde las más pequeñas conectando 2 computadoras, hasta otras donde se conectan cientos de miles de dispositivos electrónicos:
+
+\begin{itemize}[leftmargin=*]
+	\item \textbf{Small Home Networks:} Las redes domésticas conectan algunas computadoras con Internet.
+	\item \textbf{SOHO (Small Office / Home Office):} Las computadoras de una casa se conectan con una red corporativa para compartir recursos.
+	\item \textbf{Medium to Large Networks:} Usadas por corporaciones, donde se conectan cientos o miles de computadoras en distintos lugares.
+	\item \textbf{World Wide Networks:} Internet es la red de redes que conecta miles de millones de computadoras alrededor del mundo.
+\end{itemize}
+
+\subsubsection{Mobile Devices}
+
+Internet conecta más que solo computadoras de escritorio y laptops; también permite conectar diferentes dispositivos electrónicos, tales como:
+
+\begin{itemize}[leftmargin=*]
+	\item Smartphone
+	\item Tablet
+	\item Smartwatch
+	\item Smart Glasses
+\end{itemize}
+
+\subsubsection{Connected Home Devices}
+
+Aparatos del hogar que pueden conectarse a Internet:
+
+\begin{itemize}[leftmargin=*]
+	\item Security System
+	\item Appliances
+	\item Smart TV
+	\item Gaming Console
+\end{itemize}
+
+\subsubsection{Other Connected Devices}
+
+Otro tipo de dispositivos que también se pueden conectar a la red:
+
+\begin{itemize}[leftmargin=*]
+	\item Smart Cars
+	\item RFID Tags (\textit{Radio Frequency Identification})
+	\item Sensors and Actuators
+	\item Medical Devices
+\end{itemize}
+
+\subsubsection{Check Your Understanding -- Network Types}
+
+\begin{figure}[!ht]
+	\centering
+	\includegraphics[width=0.72\textwidth]{img/01_communication_in_a_connected_world/question01.png}
+	\caption{Network Types -- Question 01}
+\end{figure}
+
+\begin{figure}[!ht]
+	\centering
+	\includegraphics[width=0.72\textwidth]{img/01_communication_in_a_connected_world/question02.png}
+	\caption{Network Types -- Question 02}
+\end{figure}
+
+\subsection{Data Transmission}\label{subsec:nb01:data_transmission}
+
+\subsubsection{Video -- Types of Personal Data}
+
+Trata sobre los distintos tipos de datos que se comparten por la red y su importancia.
+
+\subsubsection{The Bit}
+
+\begin{csecbox}[type=note, title={El Bit (Binary Digit)}]
+	Las computadoras y toda la red trabajan únicamente con números binarios (\texttt{0} y \texttt{1}). El \textbf{bit} es la menor unidad utilizada para el almacenamiento y transmisión de información.
+\end{csecbox}
+
+\subsubsection{Common Methods of Data Transmission}
+
+La data, almacenada en bits, se transmite por medio de señales para poder enviarse a través de la red hacia otros dispositivos. Los 3 métodos más comunes son:
+
+\begin{itemize}[leftmargin=*]
+	\item \textbf{Electrical Signals:} Pulsos eléctricos a través de un cable de cobre.
+	\item \textbf{Optical Signals:} Señales convertidas en pulsos de luz (fibra óptica).
+	\item \textbf{Wireless Signals:} La transmisión se logra mediante infrarrojos, microondas u ondas de radio a través del aire.
+\end{itemize}
+
+\subsubsection{Check Your Understanding -- Data Transmission}
+
+\begin{figure}[!ht]
+	\centering
+	\includegraphics[width=0.72\textwidth]{img/01_communication_in_a_connected_world/question01.png}
+	\caption{Data Transmission -- Question 01}
+\end{figure}
+
+\begin{figure}[!ht]
+	\centering
+	\includegraphics[width=0.72\textwidth]{img/01_communication_in_a_connected_world/question02.png}
+	\caption{Data Transmission -- Question 02}
+\end{figure}
+
+\begin{figure}[!ht]
+	\centering
+	\includegraphics[width=0.72\textwidth]{img/01_communication_in_a_connected_world/question03.png}
+	\caption{Data Transmission -- Question 03}
+\end{figure}
+
+\subsection{Bandwidth and Throughput}\label{subsec:nb01:bandwidth_throughput}
+
+\subsubsection{Bandwidth}
+
+Algunas aplicaciones requieren grandes cantidades de \textit{bandwidth}, como los juegos multijugador. Además, los diferentes dispositivos tienen distintas velocidades para transmitir y recibir bits.
+
+El \textbf{bandwidth} (ancho de banda) es la capacidad de un medio o dispositivo para transportar datos. Típicamente se mide en el número de bits que se pueden enviar por un medio en un segundo.
+
+\begin{table}[!ht]
+	\centering
+	\begin{tabularx}{\textwidth}{@{} >{\bfseries}p{0.28\textwidth} c X @{}}
+		\toprule
+		\rowcolor{csecDark}
+		\textbf{\color{white}Unit of Bandwidth} & \textbf{\color{white}Abbreviation} & \textbf{\color{white}Equivalence}                      \\
+		\midrule
+		Bits per second                         & \texttt{bps}                       & $1\text{ bps}$ = unidad fundamental de ancho de banda  \\
+		Kilobits per second                     & \texttt{Kbps}                      & $1\text{ Kbps} = 1{,}000\text{ bps}$                   \\
+		Megabits per second                     & \texttt{Mbps}                      & $1\text{ Mbps} = 1{,}000{,}000\text{ bps}$             \\
+		Gigabits per second                     & \texttt{Gbps}                      & $1\text{ Gbps} = 1{,}000{,}000{,}000\text{ bps}$       \\
+		Terabits per second                     & \texttt{Tbps}                      & $1\text{ Tbps} = 1{,}000{,}000{,}000{,}000\text{ bps}$ \\
+		\bottomrule
+	\end{tabularx}
+	\caption{Unidades de medida del ancho de banda}
+\end{table}
+
+\subsubsection{Throughput}
+
+De forma similar al \textit{bandwidth}, el \textbf{throughput} (rendimiento) mide la transferencia real de bits a través de los medios durante un periodo de tiempo determinado.
+
+Durante dicho tiempo, la medición puede verse afectada por:
+
+\begin{itemize}[leftmargin=*]
+	\item La cantidad de datos que se envían y reciben.
+	\item Los tipos de datos que se transmiten.
+	\item La \textbf{latencia} generada por el número de dispositivos de red que están entre el origen y el destino.
+\end{itemize}
+
+\begin{csecbox}[type=tip, title={Latencia y Cuello de Botella}]
+	Cuando hablamos de \textbf{latencia}, nos referimos al tiempo que tarda un dato en viajar, incluyendo los retrasos. En una conexión con múltiples dispositivos, basta con que \textbf{uno solo} de los intermediarios sea lento para que toda la conexión lo sea, sin importar cuán potentes sean los demás.
+\end{csecbox}
+
+\subsubsection{Video -- Throughput}
+
+Se realiza una prueba de rendimiento mediante \href{https://www.speedtest.net/}{Speedtest}.
+
+\subsubsection{Check Your Understanding -- Bandwidth and Throughput}
+
+\begin{figure}[!ht]
+	\centering
+	\includegraphics[width=0.72\textwidth]{img/01_communication_in_a_connected_world/question06.png}
+	\caption{Bandwidth and Throughput -- Question 06}
+\end{figure}
+
+\begin{figure}[!ht]
+	\centering
+	\includegraphics[width=0.72\textwidth]{img/01_communication_in_a_connected_world/question07.png}
+	\caption{Bandwidth and Throughput -- Question 07}
+\end{figure}
+
+\begin{figure}[!ht]
+	\centering
+	\includegraphics[width=0.72\textwidth]{img/01_communication_in_a_connected_world/question08.png}
+	\caption{Bandwidth and Throughput -- Question 08}
+\end{figure}
+
+% \subsection{Diccionario}\label{subsec:nb01:dictionary}
+%
+% \begin{table}[!ht]
+% 	\centering
+% 	\begin{tabularx}{0.8\textwidth}{@{} >{\bfseries}X X @{}}
+% 		\toprule
+% 		\rowcolor{csecDark}
+% 		\textbf{\color{white}English} & \textbf{\color{white}Spanish}          \\
+% 		\midrule
+% 		Bandwidth                     & Ancho de banda                         \\
+% 		Bit                           & \textit{Binary digit} (dígito binario) \\
+% 		Throughput                    & Rendimiento                            \\
+% 		\bottomrule
+% 	\end{tabularx}
+% 	\caption{Glosario del Módulo 01}
+% \end{table}
+\end{document}
+%

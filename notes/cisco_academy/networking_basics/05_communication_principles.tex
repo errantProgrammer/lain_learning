@@ -1,0 +1,248 @@
+% !TeX program = pdflatex
+% !TeX TXS-program:compile = txs:///pdflatex/[-shell-escape]
+% !TeX TXS-program:pdflatex = pdflatex -synctex=1 -interaction=nonstopmode --shell-escape %.tex
+
+\documentclass[../../../main.tex]{subfiles}
+
+\begin{document}
+
+\section{Communication Principles}\label{sec:networking_basics:05_communication_principles}
+
+\setCustomHeader{{\color{csecPurple}\faBrain}\ \textbf{Notes}}{Communication Principles}{\today}
+\setchapterimagepath{notes/cisco_academy/networking_basics}
+
+\sectiontoc
+
+\subsection{Introduction}\label{subsec:nb05:introduction}
+
+\subsubsection{What Will I Learn in this Module?}
+
+\begin{csecbox}[type=learning, title={Objetivos del Módulo}]
+	\begin{tabularx}{\textwidth}{@{} >{\bfseries}p{0.34\textwidth} X @{}}
+		\toprule
+		\rowcolor{csecDark}
+		\textbf{\color{white}Topic Title} & \textbf{\color{white}Topic Objective}     \\
+		\midrule
+		Communication Protocols           & Describe network communication protocols. \\
+		\midrule
+		Communication Standards           & Describe network communication standards. \\
+		\midrule
+		Network Communication Models      & Compare the OSI and TCP/IP models.        \\
+		\bottomrule
+	\end{tabularx}
+\end{csecbox}
+
+\subsection{Communication Protocols}\label{subsec:nb05:communication_protocols}
+
+\subsubsection{Communication Protocols}
+
+Para que la comunicación sea efectiva se deben establecer reglas y acuerdos que gobiernen la conversación:
+
+\begin{itemize}[leftmargin=*]
+	\item ¿Qué método de comunicación debemos utilizar?
+	\item ¿Qué lenguaje debemos usar?
+	\item ¿Necesitamos confirmar que nuestros mensajes son recibidos?
+\end{itemize}
+
+\subsubsection{Why Protocols Matter}
+
+\begin{table}[!ht]
+	\centering
+	\begin{tabularx}{\textwidth}{@{} >{\bfseries}p{0.26\textwidth} X @{}}
+		\toprule
+		\rowcolor{csecDark}
+		\textbf{\color{white}Protocol Characteristic} & \textbf{\color{white}Description}                                                                                                                       \\
+		\midrule
+		Message format                                & Utilizar un formato o estructura específica según el tipo de mensaje y el canal de entrega.                                                             \\
+		\midrule
+		Message size                                  & Reglas estrictas sobre el tamaño de los mensajes para la comunicación a través de la red.                                                               \\
+		\midrule
+		Timing                                        & Determina la velocidad a la que se transmiten los bits por la red.                                                                                      \\
+		\midrule
+		Encoding                                      & Los mensajes enviados a través de la red son primero convertidos en bits por el host emisor.                                                            \\
+		\midrule
+		Encapsulation                                 & Cada mensaje transmitido debe incluir un encabezado con información de dirección que identifique origen y destino; de lo contrario no puede entregarse. \\
+		\midrule
+		Message pattern                               & Algunos mensajes requieren un acuse de recibo antes de poder enviar el siguiente.                                                                       \\
+		\bottomrule
+	\end{tabularx}
+	\caption{Características fundamentales de los protocolos de red}
+\end{table}
+
+\subsubsection{Check Your Understanding -- Communication Protocols}
+
+\begin{figure}[!ht]
+	\centering
+	\includegraphics[width=0.72\textwidth]{img/05_communication_principles/5_1_3_question01.png}
+	\caption{Communication Protocols -- Question 01}
+\end{figure}
+
+\begin{figure}[!ht]
+	\centering
+	\includegraphics[width=0.72\textwidth]{img/05_communication_principles/5_1_3_question02.png}
+	\caption{Communication Protocols -- Question 02}
+\end{figure}
+
+\begin{figure}[!ht]
+	\centering
+	\includegraphics[width=0.72\textwidth]{img/05_communication_principles/5_1_3_question03.png}
+	\caption{Communication Protocols -- Question 03}
+\end{figure}
+
+\subsection{Communication Standards}\label{subsec:nb05:communication_standards}
+
+\subsubsection{The Internet and Standards}
+
+Los estándares de Internet ayudan a gestionar los cambios tecnológicos y a seguir ofreciendo servicios de manera confiable e interoperable.
+
+\subsubsection{Network Standards Organizations}
+
+\begin{csecbox}[type=note, title={IETF y los RFC}]
+	Los estándares de red son desarrollados, publicados y mantenidos por diversas organizaciones. Los documentos \textbf{RFC} (\textit{Request for Comments}) para los estándares de Internet son publicados y administrados por el \textbf{Internet Engineering Task Force (IETF)}.
+\end{csecbox}
+
+\subsubsection{Check Your Understanding -- Communication Standards}
+
+\begin{figure}[!ht]
+	\centering
+	\includegraphics[width=0.72\textwidth]{img/05_communication_principles/5_2_4_question01.png}
+	\caption{Communication Standards -- Question 01}
+\end{figure}
+
+\begin{figure}[!ht]
+	\centering
+	\includegraphics[width=0.72\textwidth]{img/05_communication_principles/5_2_4_question02.png}
+	\caption{Communication Standards -- Question 02}
+\end{figure}
+
+\subsection{Network Communication Models}\label{subsec:nb05:network_models}
+
+\subsubsection{Video -- Network Protocols}
+
+Cuatro protocolos fundamentales para la comunicación en red:
+
+\begin{itemize}[leftmargin=*]
+	\item \textbf{Ethernet:} Utiliza direcciones MAC para identificar origen y destino. Divide los datos en tramas y gestiona el acceso al medio para evitar colisiones cuando varios dispositivos transmiten simultáneamente.
+	\item \textbf{IP:} Protocolo de mejor esfuerzo (\textit{best-effort}): encuentra la ruta para enviar paquetes, pero no \textbf{garantiza} que lleguen a su destino.
+	\item \textbf{TCP (Protocolo de Control de Transmisión):} Utiliza un proceso llamado \textit{three-way handshake} para establecer una conexión confiable con el receptor.
+	\item \textbf{HTTP (Protocolo de Transferencia de Hipertexto):} Rige el intercambio y transferencia de contenido HTML en la web.
+\end{itemize}
+
+\subsubsection{The TCP/IP Model}
+
+El modelo TCP/IP fue creado en la década de 1970 y mantiene una estructura de cuatro capas:
+
+\begin{table}[!ht]
+	\centering
+	\begin{tabularx}{\textwidth}{@{} >{\bfseries}p{0.26\textwidth} X @{}}
+		\toprule
+		\rowcolor{csecDark}
+		\textbf{\color{white}TCP/IP Model Layer} & \textbf{\color{white}Descripción}                                                    \\
+		\midrule
+		Aplicación                               & Representa los datos del usuario, además de la codificación y el control de diálogo. \\
+		\midrule
+		Transporte                               & Soporta la comunicación entre varios dispositivos a través de diversas redes.        \\
+		\midrule
+		Internet                                 & Determina la mejor ruta a través de la red.                                          \\
+		\midrule
+		Acceso a la Red                          & Controla los dispositivos de hardware y los medios que conforman la red.             \\
+		\bottomrule
+	\end{tabularx}
+	\caption{Capas del modelo TCP/IP}
+\end{table}
+
+\subsubsection{The OSI Reference Model}
+
+\begin{itemize}[leftmargin=*]
+	\item \textbf{Modelo de protocolo:} Coincide estrechamente con la estructura de un conjunto particular de protocolos que proveen toda la funcionalidad necesaria para comunicarse por la red de datos.
+	\item \textbf{Modelo de referencia:} Describe las funciones que deben llevarse a cabo, sin definir con precisión el funcionamiento interno de cada protocolo.
+\end{itemize}
+
+\begin{table}[!ht]
+	\centering
+	\begin{tabularx}{\textwidth}{@{} >{\bfseries}p{0.26\textwidth} X @{}}
+		\toprule
+		\rowcolor{csecDark}
+		\textbf{\color{white}OSI Model Layer} & \textbf{\color{white}Descripción}                                                                                                                   \\
+		\midrule
+		7 -- Application                      & Contiene los protocolos usados para la comunicación entre procesos.                                                                                 \\
+		\midrule
+		6 -- Presentation                     & Permite una representación común de los datos transferidos entre los servicios de la capa de aplicación.                                            \\
+		\midrule
+		5 -- Session                          & Proporciona servicios a la capa de presentación para organizar su diálogo y gestionar el intercambio de datos.                                      \\
+		\midrule
+		4 -- Transport                        & Define los servicios para segmentar, transferir y reensamblar datos en comunicaciones individuales entre dispositivos finales.                      \\
+		\midrule
+		3 -- Network                          & Proporciona servicios para el intercambio de datos individuales a través de la red entre dispositivos finales identificados.                        \\
+		\midrule
+		2 -- Data Link                        & Describe los métodos para intercambiar tramas a través de un medio común.                                                                           \\
+		\midrule
+		1 -- Physical                         & Describe los medios mecánicos, eléctricos y funcionales para activar, mantener y desactivar las conexiones físicas necesarias para transmitir bits. \\
+		\bottomrule
+	\end{tabularx}
+	\caption{Capas del modelo de referencia OSI}
+\end{table}
+
+\subsubsection{OSI Model and TCP/IP Model Comparison}
+
+Si bien el modelo TCP/IP es el que se implementa para la comunicación real entre dispositivos, el modelo OSI divide ciertas capas en subcapas más granulares, facilitando su estudio y comprensión.
+
+\begin{figure}[!ht]
+	\centering
+	\includegraphics[width=0.78\textwidth]{img/05_communication_principles/osi_tcpip_comparation.png}
+	\caption{Comparación entre el modelo OSI y el modelo TCP/IP}
+\end{figure}
+
+\subsubsection{Check Your Understanding -- Network Communication Models}
+
+\begin{figure}[!ht]
+	\centering
+	\includegraphics[width=0.48\textwidth]{img/05_communication_principles/5_3_6_question01.png}\hfill
+	\includegraphics[width=0.48\textwidth]{img/05_communication_principles/5_3_6_question02.png}
+	\caption{Network Communication Models -- Questions 01 y 02}
+\end{figure}
+
+\begin{figure}[!ht]
+	\centering
+	\includegraphics[width=0.48\textwidth]{img/05_communication_principles/5_4_6_question03.png}\hfill
+	\includegraphics[width=0.48\textwidth]{img/05_communication_principles/5_3_6_question04.png}
+	\caption{Network Communication Models -- Questions 03 y 04}
+\end{figure}
+
+\subsection{Communication Principles Quiz}\label{subsec:nb05:quiz}
+
+\begin{figure}[!ht]
+	\centering
+	\includegraphics[width=0.48\textwidth]{img/05_communication_principles/5_4_evaluation01.png}\hfill
+	\includegraphics[width=0.48\textwidth]{img/05_communication_principles/5_4_evaluation02.png}
+	\caption{Evaluación Módulo 05 -- Preguntas 01 y 02}
+\end{figure}
+
+\begin{figure}[!ht]
+	\centering
+	\includegraphics[width=0.48\textwidth]{img/05_communication_principles/5_4_evaluation03.png}\hfill
+	\includegraphics[width=0.48\textwidth]{img/05_communication_principles/5_4_evaluation04.png}
+	\caption{Evaluación Módulo 05 -- Preguntas 03 y 04}
+\end{figure}
+
+\begin{figure}[!ht]
+	\centering
+	\includegraphics[width=0.48\textwidth]{img/05_communication_principles/5_4_evaluation05.png}\hfill
+	\includegraphics[width=0.48\textwidth]{img/05_communication_principles/5_4_evaluation06.png}
+	\caption{Evaluación Módulo 05 -- Preguntas 05 y 06}
+\end{figure}
+
+\begin{figure}[!ht]
+	\centering
+	\includegraphics[width=0.48\textwidth]{img/05_communication_principles/5_4_evaluation07.png}\hfill
+	\includegraphics[width=0.48\textwidth]{img/05_communication_principles/5_4_evaluation08.png}
+	\caption{Evaluación Módulo 05 -- Preguntas 07 y 08}
+\end{figure}
+
+\begin{figure}[!ht]
+	\centering
+	\includegraphics[width=0.48\textwidth]{img/05_communication_principles/5_4_evaluation09.png}\hfill
+	\includegraphics[width=0.48\textwidth]{img/05_communication_principles/5_4_evaluation10.png}
+	\caption{Evaluación Módulo 05 -- Preguntas 09 y 10}
+\end{figure}
+\end{document}

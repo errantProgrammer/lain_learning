@@ -1,0 +1,185 @@
+% !TeX program = pdflatex
+% !TeX TXS-program:compile = txs:///pdflatex/[-shell-escape]
+% !TeX TXS-program:pdflatex = pdflatex -synctex=1 -interaction=nonstopmode --shell-escape %.tex
+
+\documentclass[../../../main.tex]{subfiles}
+
+\begin{document}
+\section{Build a Home Network}
+\label{sec:networking_basics:04_build_a_home_network}
+
+\setCustomHeader{{\color{csecPurple}\faBrain}\ \textbf{Notes}}{Build a Home Network}{\today}
+\setchapterimagepath{notes/cisco_academy/networking_basics}
+
+\sectiontoc
+
+\subsection{Home Network Basics}\label{subsec:nb04:home_network_basics}
+
+\subsubsection{Video -- Typical Home Network Setup}
+
+Explica cómo se distribuye el acceso a Internet desde el módem hacia los dispositivos del hogar de forma cableada e inalámbrica, así como los puertos predeterminados.
+
+\subsubsection{Components of a Home Network}
+
+Algunos ejemplos de dispositivos habituales en una red doméstica:
+
+\begin{multicols}{2}
+	\begin{itemize}[leftmargin=*]
+		\item Desktop computers
+		\item Gaming systems
+		\item Smart TV systems
+		\item Printers
+		\item Scanners
+		\item Security cameras/computers
+		\item Telephones
+		\item Climate control devices
+	\end{itemize}
+\end{multicols}
+
+\begin{figure}[!ht]
+	\centering
+	\includegraphics[width=0.72\textwidth]{img/04_build_a_home_network/components_of_a_home_network.png}
+	\caption{Home Wireless Local Area Network (WLAN)}
+\end{figure}
+
+\subsubsection{Typical Home Network Routers}
+
+En hogares y pequeñas empresas, los routers integrados incluyen principalmente 2 tipos de puertos:
+
+\begin{itemize}[leftmargin=*]
+	\item \textbf{Ethernet Ports:} Se conectan al switch interno y permiten que los dispositivos locales se comuniquen entre sí y accedan a Internet.
+	\item \textbf{Internet Port (WAN):} Se utiliza para conectar el router con otras redes (normalmente el módem del ISP).
+\end{itemize}
+
+\subsubsection{Check Your Understanding -- Home Network Basics}
+
+\begin{figure}[!ht]
+	\centering
+	\includegraphics[width=0.72\textwidth]{img/04_build_a_home_network/4_1_4_question01.png}
+	\caption{Home Network Basics -- Question 01}
+\end{figure}
+
+\begin{figure}[!ht]
+	\centering
+	\includegraphics[width=0.72\textwidth]{img/04_build_a_home_network/4_1_4_question02.png}
+	\caption{Home Network Basics -- Question 02}
+\end{figure}
+
+\subsection{Network Technologies in the Home}\label{subsec:nb04:network_technologies}
+
+\subsubsection{LAN Wireless Frequencies}
+
+Usualmente las tecnologías inalámbricas de red local operan en las bandas de frecuencia de \textbf{2.4 GHz} y \textbf{5 GHz}.
+
+\begin{figure}[!ht]
+	\centering
+	\includegraphics[width=0.72\textwidth]{img/04_build_a_home_network/frequencies_wireless.png}
+	\caption{Frecuencias inalámbricas en redes LAN}
+\end{figure}
+
+\subsubsection{Wired Network Technologies}
+
+Aunque hoy predomina la conectividad inalámbrica, muchos dispositivos se benefician de una conexión cableada:
+
+\begin{itemize}[leftmargin=*]
+	\item \textbf{Category 5e Cable:} El más común en una LAN; contiene 4 pares de cables trenzados para disminuir la interferencia eléctrica.
+	\item \textbf{Coaxial Cable:} Posee un conductor interior rodeado por una capa aislante tubular, un escudo conductor y una funda o chaqueta aislante externa.
+	\item \textbf{Fiber-Optic Cable:} Fabricado de vidrio o plástico con un diámetro similar al de un cabello humano. Transporta información digital mediante luz a velocidades muy altas y largas distancias, ofreciendo un gran ancho de banda.
+\end{itemize}
+
+\subsubsection{Check Your Understanding -- Network Technologies in the Home}
+
+\begin{figure}[!ht]
+	\centering
+	\includegraphics[width=0.72\textwidth]{img/04_build_a_home_network/4_2_3_question01.png}
+	\caption{Network Technologies -- Question 01}
+\end{figure}
+
+\begin{figure}[!ht]
+	\centering
+	\includegraphics[width=0.72\textwidth]{img/04_build_a_home_network/4_2_3_question02.png}
+	\caption{Network Technologies -- Question 02}
+\end{figure}
+
+\begin{figure}[!ht]
+	\centering
+	\includegraphics[width=0.72\textwidth]{img/04_build_a_home_network/4_2_3_question03.png}
+	\caption{Network Technologies -- Question 03}
+\end{figure}
+
+\subsection{Wireless Standards}\label{subsec:nb04:wireless_standards}
+
+\subsubsection{Wi-Fi Networks}
+
+\begin{csecbox}[type=note, title={IEEE 802.11 y Wi-Fi Alliance}]
+	La institución encargada de crear los estándares técnicos para la comunicación inalámbrica es el \textbf{IEEE}, bajo la familia \textbf{IEEE 802.11}. Por su parte, la \textbf{Wi-Fi Alliance} realiza las pruebas de certificación e interoperabilidad entre dispositivos de distintos fabricantes.
+\end{csecbox}
+
+\subsubsection{Wireless Settings}
+
+Los routers domésticos permiten configurar los siguientes parámetros del estándar 802.11:
+
+\begin{itemize}[leftmargin=*]
+	\item \textbf{Network Mode:} Determina qué tecnología inalámbrica se soporta (\texttt{802.11b}, \texttt{802.11g}, \texttt{802.11n} o modo mixto).
+	\item \textbf{Network Name (SSID):} Identifica la WLAN; todos los dispositivos deben conectarse usando el mismo SSID.
+	\item \textbf{Standard Channel:} Especifica el canal de comunicación; por defecto suele estar en \texttt{auto} para que el \textit{access point} (AP) elija el canal adecuado.
+	\item \textbf{SSID Broadcast:} Controla si el punto de acceso anuncia el SSID a los dispositivos dentro del alcance.
+\end{itemize}
+
+\subsubsection{Check Your Understanding -- Wireless Standards}
+
+\begin{figure}[!ht]
+	\centering
+	\includegraphics[width=0.72\textwidth]{img/04_build_a_home_network/4_3_3_question01.png}
+	\caption{Wireless Standards -- Question 01}
+\end{figure}
+
+\begin{figure}[!ht]
+	\centering
+	\includegraphics[width=0.72\textwidth]{img/04_build_a_home_network/4_3_3_question02.png}
+	\caption{Wireless Standards -- Question 02}
+\end{figure}
+
+\begin{figure}[!ht]
+	\centering
+	\includegraphics[width=0.72\textwidth]{img/04_build_a_home_network/4_3_3_question03.png}
+	\caption{Wireless Standards -- Question 03}
+\end{figure}
+
+\subsection{Build a Home Network Quiz}\label{subsec:nb04:quiz}
+
+\begin{figure}[!ht]
+	\centering
+	\includegraphics[width=0.48\textwidth]{img/04_build_a_home_network/evaluation01.png}\hfill
+	\includegraphics[width=0.48\textwidth]{img/04_build_a_home_network/evaluation02.png}
+	\caption{Evaluación Módulo 04 -- Preguntas 01 y 02}
+\end{figure}
+
+\begin{figure}[!ht]
+	\centering
+	\includegraphics[width=0.48\textwidth]{img/04_build_a_home_network/evaluation03.png}\hfill
+	\includegraphics[width=0.48\textwidth]{img/04_build_a_home_network/evaluation04.png}
+	\caption{Evaluación Módulo 04 -- Preguntas 03 y 04}
+\end{figure}
+
+\begin{figure}[!ht]
+	\centering
+	\includegraphics[width=0.48\textwidth]{img/04_build_a_home_network/evaluation05.png}\hfill
+	\includegraphics[width=0.48\textwidth]{img/04_build_a_home_network/evaluation06.png}
+	\caption{Evaluación Módulo 04 -- Preguntas 05 y 06}
+\end{figure}
+
+\begin{figure}[!ht]
+	\centering
+	\includegraphics[width=0.48\textwidth]{img/04_build_a_home_network/evaluation07.png}\hfill
+	\includegraphics[width=0.48\textwidth]{img/04_build_a_home_network/evaluation08.png}
+	\caption{Evaluación Módulo 04 -- Preguntas 07 y 08}
+\end{figure}
+
+\begin{figure}[!ht]
+	\centering
+	\includegraphics[width=0.48\textwidth]{img/04_build_a_home_network/evaluation09.png}\hfill
+	\includegraphics[width=0.48\textwidth]{img/04_build_a_home_network/evaluation10.png}
+	\caption{Evaluación Módulo 04 -- Preguntas 09 y 10}
+\end{figure}
+\end{document}

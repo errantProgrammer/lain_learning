@@ -29,6 +29,7 @@ lain_learning/
 ```
 
 > Los PDFs compilados no se versionan en Git (`*.pdf` y `build/` están en `.gitignore`). Se compilan y publican automáticamente mediante **GitHub Actions** en el Release `latest`:
+>
 > - [📘 Libro completo (`main.pdf`)](https://github.com/errantProgrammer/lain_learning/releases/download/latest/main.pdf)
 > - [🧠 Apuntes teóricos (`notes.pdf`)](https://github.com/errantProgrammer/lain_learning/releases/download/latest/notes.pdf)
 > - [🧪 Labs y writeups (`labs.pdf`)](https://github.com/errantProgrammer/lain_learning/releases/download/latest/labs.pdf)
@@ -53,38 +54,6 @@ make targets LIST="lame pico_format_string" # Varios objetivos en una sola orden
 make watch FILE=labs/hackthebox/lame/writeup.tex
 make clean                                  # Limpia auxiliares temporales
 make clean-all                              # Limpia auxiliares + build/
-```
-
----
-
-## 🧩 API de Estilo Configurable (`style/csecboxes.sty`)
-
-### Cajas semánticas (`csecbox`)
-```latex
-\begin{csecbox}[type=note, title={Concepto clave}] ... \end{csecbox}
-\begin{csecbox}[type=question, title={¿Por qué falla?}] ... \end{csecbox}
-\begin{csecbox}[type=answer] ... \end{csecbox}
-\begin{csecbox}[type=vuln, title={Samba RCE}, severity=Critical] ... \end{csecbox}
-\begin{csecbox}[color=csecPurple, icon=\faTerminal, title={Personalizada}] ... \end{csecbox}
-```
-Tipos incluidos: `note`, `info`, `tip`, `warning`, `alert`, `question`, `answer`, `mitigation`, `learning`, `source`, `vuln`, `custom`.
-
-### Código, terminal y flags (`cseccode` / `\csecInputCode`)
-```latex
-\begin{cseccode}[lang=bash, title={Escaneo inicial}]
-nmap -sC -sV 10.10.10.3
-\end{cseccode}
-
-\begin{cseccode}[box=terminal, prompt={kali@lab:\~{}\#}]
-id && whoami
-\end{cseccode}
-
-\begin{cseccode}[box=flag, title={User Flag}, status=CAPTURADA]
-flag{ejemplo}
-\end{cseccode}
-
-% Incluir directamente un script real desde scripts/:
-\csecInputCode[lang=python, lines, title={exploit.py}]{scripts/exploit.py}
 ```
 
 ---

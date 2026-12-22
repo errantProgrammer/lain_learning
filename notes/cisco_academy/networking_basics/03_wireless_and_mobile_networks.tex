@@ -1,0 +1,156 @@
+% !TeX program = pdflatex
+% !TeX TXS-program:compile = txs:///pdflatex/[-shell-escape]
+% !TeX TXS-program:pdflatex = pdflatex -synctex=1 -interaction=nonstopmode --shell-escape %.tex
+
+\documentclass[../../../main.tex]{subfiles}
+
+\begin{document}
+
+\section{Wireless and Mobile Networks}
+\label{sec:networking_basics:03_wireless_and_mobile_networks}
+
+\setCustomHeader{{\color{csecPurple}\faBrain}\ \textbf{Notes}}{Wireless and Mobile Networks}{\today}
+\setchapterimagepath{notes/cisco_academy/networking_basics}
+
+\sectiontoc
+
+\subsection{Introduction}\label{subsec:nb03:introduction}
+
+\subsubsection{What Will I Learn in this Module?}
+
+\begin{csecbox}[type=learning, title={Objetivos del Módulo}]
+	\begin{tabularx}{\textwidth}{@{} >{\bfseries}p{0.34\textwidth} X @{}}
+		\toprule
+		\rowcolor{csecDark}
+		\textbf{\color{white}Topic Title} & \textbf{\color{white}Topic Objective}                                            \\
+		\midrule
+		Wireless Networks                 & Describe the different types of networks used by cell phones and mobile devices. \\
+		\midrule
+		Mobile Device Connectivity        & Configure mobile devices for wireless connectivity.                              \\
+		\bottomrule
+	\end{tabularx}
+\end{csecbox}
+
+\subsection{Wireless Networks}\label{subsec:nb03:wireless_networks}
+
+\subsubsection{Video -- Types of Wireless Networks}
+
+Habla sobre algunos tipos de redes inalámbricas, como un celular que provee Internet, GPS y otros.
+
+\subsubsection{Video -- Cell Phone Interactions with Different Networks}
+
+Si bien la funcionalidad básica de un celular es permitir la comunicación, estos pueden interactuar con distintos tipos de redes (otros celulares, redes empresariales, redes de datos, etc.).
+
+\subsubsection{Other Wireless Networks}
+
+\begin{itemize}[leftmargin=*]
+	\item \textbf{Global Positioning System (GPS):} Usa la transmisión de señales satelitales para determinar la posición del dispositivo móvil con un margen de error aproximado de 10 metros.
+	\item \textbf{Wi-Fi:} Los teléfonos cuentan con receptores y transmisores para conectarse a redes locales inalámbricas y enviar/recibir datos dentro de su rango. En algunos casos también ofrecen \textit{hotspots} para invitados.
+	\item \textbf{Bluetooth:} Tecnología de bajo consumo y corto alcance, utilizada para transmitir datos y voz entre múltiples dispositivos cercanos.
+	\item \textbf{Near Field Communication (NFC):} Utiliza campos electromagnéticos para intercambiar datos entre dispositivos que se encuentran muy próximos entre sí (por ejemplo, pagos sin contacto con un smartphone).
+\end{itemize}
+
+\subsubsection{Check Your Understanding -- Wireless Networks}
+
+\begin{figure}[!ht]
+	\centering
+	\includegraphics[width=0.72\textwidth]{img/03_wireless_and_mobile_networks/3_1_4_question01.png}
+	\caption{Wireless Networks -- Question 01}
+\end{figure}
+
+\begin{figure}[!ht]
+	\centering
+	\includegraphics[width=0.72\textwidth]{img/03_wireless_and_mobile_networks/3_1_4_question02.png}
+	\caption{Wireless Networks -- Question 02}
+\end{figure}
+
+\subsection{Mobile Device Connectivity}\label{subsec:nb03:mobile_device_connectivity}
+
+\subsubsection{Mobile Device and Wi-Fi}
+
+Los teléfonos móviles se conectan con facilidad a redes Wi-Fi, por lo que conviene aplicar buenas prácticas de seguridad:
+
+\begin{csecbox}[type=warning, title={Precauciones al usar redes Wi-Fi}]
+	\begin{itemize}[leftmargin=*]
+		\item No enviar información personal si no está cifrada.
+		\item Usar una \textbf{VPN} al transmitir información confidencial.
+		\item Habilitar la seguridad en las redes domésticas.
+		\item Utilizar \textbf{WPA2} o un estándar de cifrado superior.
+	\end{itemize}
+\end{csecbox}
+
+\subsubsection{Wi-Fi Settings \& Configuration}
+
+\begin{itemize}[leftmargin=*]
+	\item \textbf{Wi-Fi Settings:} Opciones generales para conectarse a redes inalámbricas desde el teléfono.
+	\item \textbf{Configure Mobile Wi-Fi Connectivity:} Configuración manual utilizando el \textbf{SSID} de la red.
+	\item \textbf{Configure Cellular Data Settings:} Ajustes sobre qué aplicaciones y servicios pueden utilizar datos móviles.
+\end{itemize}
+
+\subsubsection{Bluetooth Connectivity \& Pairing}
+
+\begin{itemize}[leftmargin=*]
+	\item \textbf{Bluetooth Configuration on a Windows Laptop:} Video sobre cómo vincular dispositivos mediante Bluetooth en Windows.
+	\item \textbf{Simple Connectivity with Bluetooth:} Facilidad para enlazar periféricos inalámbricos de corto alcance.
+	\item \textbf{Bluetooth Pairing:} Proceso de emparejamiento entre dos dispositivos Bluetooth.
+\end{itemize}
+
+\subsection{Wireless and Mobile Networks Quiz}\label{subsec:nb03:quiz}
+
+\begin{figure}[!ht]
+	\centering
+	\includegraphics[width=0.48\textwidth]{img/03_wireless_and_mobile_networks/evaluation01.png}\hfill
+	\includegraphics[width=0.48\textwidth]{img/03_wireless_and_mobile_networks/evaluation02.png}
+	\caption{Evaluación Módulo 03 -- Preguntas 01 y 02}
+\end{figure}
+
+\begin{figure}[!ht]
+	\centering
+	\includegraphics[width=0.48\textwidth]{img/03_wireless_and_mobile_networks/evaluation03.png}\hfill
+	\includegraphics[width=0.48\textwidth]{img/03_wireless_and_mobile_networks/evaluation04.png}
+	\caption{Evaluación Módulo 03 -- Preguntas 03 y 04}
+\end{figure}
+
+\begin{figure}[!ht]
+	\centering
+	\includegraphics[width=0.48\textwidth]{img/03_wireless_and_mobile_networks/evaluation05.png}\hfill
+	\includegraphics[width=0.48\textwidth]{img/03_wireless_and_mobile_networks/evaluation06.png}
+	\caption{Evaluación Módulo 03 -- Preguntas 05 y 06}
+\end{figure}
+
+\begin{figure}[!ht]
+	\centering
+	\includegraphics[width=0.48\textwidth]{img/03_wireless_and_mobile_networks/evaluation07.png}\hfill
+	\includegraphics[width=0.48\textwidth]{img/03_wireless_and_mobile_networks/evaluation08.png}
+	\caption{Evaluación Módulo 03 -- Preguntas 07 y 08}
+\end{figure}
+
+\begin{figure}[!ht]
+	\centering
+	\includegraphics[width=0.48\textwidth]{img/03_wireless_and_mobile_networks/evaluation09.png}\hfill
+	\includegraphics[width=0.48\textwidth]{img/03_wireless_and_mobile_networks/evaluation10.png}
+	\caption{Evaluación Módulo 03 -- Preguntas 09 y 10}
+\end{figure}
+
+\begin{figure}[!ht]
+	\centering
+	\includegraphics[width=0.48\textwidth]{img/03_wireless_and_mobile_networks/evaluation11.png}
+	\caption{Evaluación Módulo 03 -- Pregunta 11}
+\end{figure}
+
+\subsection{Diccionario}\label{subsec:nb03:dictionary}
+
+\begin{table}[!ht]
+	\centering
+	\begin{tabularx}{0.8\textwidth}{@{} >{\bfseries}X X @{}}
+		\toprule
+		\rowcolor{csecDark}
+		\textbf{\color{white}English} & \textbf{\color{white}Spanish} \\
+		\midrule
+		Wireless                      & Inalámbrico                   \\
+		Tethering                     & Compartir conexión            \\
+		\bottomrule
+	\end{tabularx}
+	\caption{Glosario del Módulo 03}
+\end{table}
+\end{document}

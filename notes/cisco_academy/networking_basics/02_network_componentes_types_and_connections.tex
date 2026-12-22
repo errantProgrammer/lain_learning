@@ -1,0 +1,300 @@
+% !TeX program = pdflatex
+% !TeX TXS-program:compile = txs:///pdflatex/[-shell-escape]
+% !TeX TXS-program:pdflatex = pdflatex -synctex=1 -interaction=nonstopmode --shell-escape %.tex
+
+\documentclass[../../../main.tex]{subfiles}
+
+\begin{document}
+
+\section{Network Components, Types, and Connections}\label{sec:networking_basics:02_network_components_types_and_connections}
+
+\setCustomHeader{{\color{csecPurple}\faBrain}\ \textbf{Notes}}{02 Netwrok Components, Types and Connections}{\today}
+\setchapterimagepath{notes/cisco_academy/networking_basics/}
+\sectiontoc
+
+\subsection{Introduction}\label{subsec:nb02:introduction}
+
+\subsubsection{Webster -- Why Should I Take this Module?}
+
+Cómo el conocimiento de Internet puede servir de base para otras áreas de la informática y las redes.
+
+\subsubsection{What Will I Learn in this Module?}
+
+\begin{csecbox}[type=learning, title={Objetivos del Módulo}]
+	\begin{tabularx}{\textwidth}{@{} >{\bfseries}p{0.34\textwidth} X @{}}
+		\toprule
+		\rowcolor{csecDark}
+		\textbf{\color{white}Topic Title} & \textbf{\color{white}Topic Objective}                  \\
+		\midrule
+		Clients and Servers               & Explain the roles of clients and servers in a network. \\
+		\midrule
+		Network Components                & Explain the roles of network infrastructure devices.   \\
+		\midrule
+		ISP Connectivity Options          & Describe ISP connectivity options.                     \\
+		\bottomrule
+	\end{tabularx}
+\end{csecbox}
+
+\subsection{Clients and Servers}\label{subsec:nb02:clients_and_servers}
+
+\subsubsection{Video -- Clients and Servers}
+
+Video introductorio sobre qué realiza un servidor y su diferencia con un cliente.
+
+\subsubsection{Client and Server}
+
+Todas las computadoras conectadas a Internet que participan directamente en la comunicación de red son clasificadas como \textit{hosts}. Los hosts pueden recibir y enviar mensajes por la red, siendo el \textbf{software instalado} el que determina qué rol cumplen:
+
+\begin{table}[!ht]
+	\centering
+	\begin{tabularx}{\textwidth}{@{} >{\bfseries}p{0.18\textwidth} X @{}}
+		\toprule
+		\rowcolor{csecDark}
+		\textbf{\color{white}Type} & \textbf{\color{white}Description}                                                                                                                              \\
+		\midrule
+		Email                      & El servidor de \texttt{email} ejecuta software de correo electrónico, permitiendo a los clientes acceder a sus mensajes.                                       \\
+		\midrule
+		Web                        & El servidor \texttt{web} ejecuta software web para que los clientes, mediante un navegador, accedan a las páginas alojadas en el servidor.                     \\
+		\midrule
+		File                       & El servidor de archivos (\texttt{file}) almacena información a la que los usuarios pueden acceder mediante un explorador de archivos (\textit{file explorer}). \\
+		\bottomrule
+	\end{tabularx}
+	\caption{Tipos comunes de servidores}
+\end{table}
+
+\subsubsection{Peer-to-Peer Networks}
+
+El software determina qué dispositivo actúa como cliente o servidor, pero en pequeñas empresas y hogares existen equipos que cumplen \textbf{ambos roles} según sea necesario. A este tipo de arquitectura se le conoce como \textbf{Peer-to-Peer (P2P)}. El inconveniente principal es que el dispositivo puede ralentizarse si debe atender ambos roles simultáneamente. También es posible conectar múltiples computadoras en una red P2P utilizando un \textit{switch}.
+
+\begin{table}[!ht]
+	\centering
+	\begin{tabularx}{\textwidth}{@{} X X @{}}
+		\toprule
+		\rowcolor{csecDark}
+		\textbf{\color{white}Ventajas}                  & \textbf{\color{white}Desventajas}                                              \\
+		\midrule
+		Fácil de instalar                               & No centraliza la administración                                                \\
+		Baja complejidad                                & No es seguro                                                                   \\
+		Bajo costo (no requiere mantenimiento dedicado) & No es escalable                                                                \\
+		Útil para tareas sencillas                      & Todos los dispositivos son clientes y servidores, lo que reduce el rendimiento \\
+		\bottomrule
+	\end{tabularx}
+	\caption{Ventajas y desventajas de las redes P2P}
+\end{table}
+
+\subsubsection{Peer-to-Peer Applications}
+
+Algunos sistemas P2P usan un esquema híbrido, donde los recursos compartidos están descentralizados, pero se indexan en un punto común. Cada \textit{peer} accede a un servidor de índices que le indica la ubicación del recurso compartido en otro \textit{peer}.
+
+\begin{figure}[!ht]
+	\centering
+	\includegraphics[width=0.72\textwidth]{img/02_network_componentes_types_and_connections/example01.png}
+	\caption{Ejemplo de aplicaciones P2P híbridas}
+\end{figure}
+
+\subsubsection{Multiple Roles in the Network}
+
+Una sola computadora también puede ejecutar múltiples tipos de software servidor al mismo tiempo (muy común en hogares y pequeñas empresas): en un mismo equipo pueden coexistir correo, web y archivos compartidos, permitiendo que los clientes accedan a uno o varios de estos servicios.
+
+\subsubsection{Check Your Understanding -- Clients and Servers}
+
+\begin{figure}[!ht]
+	\centering
+	\includegraphics[width=0.72\textwidth]{img/02_network_componentes_types_and_connections/question01.png}
+	\caption{Clients and Servers -- Question 01}
+\end{figure}
+
+\begin{figure}[!ht]
+	\centering
+	\includegraphics[width=0.72\textwidth]{img/02_network_componentes_types_and_connections/question02.png}
+	\caption{Clients and Servers -- Question 02}
+\end{figure}
+
+\begin{figure}[!ht]
+	\centering
+	\includegraphics[width=0.72\textwidth]{img/02_network_componentes_types_and_connections/question03.png}
+	\caption{Clients and Servers -- Question 03}
+\end{figure}
+
+\subsection{Network Components}\label{subsec:nb02:network_components}
+
+\subsubsection{Video -- Network Infrastructure Symbols}
+
+Video que muestra los símbolos de dispositivos intermedios, finales y medios de comunicación.
+
+\subsubsection{Network Infrastructure}
+
+La infraestructura puede ser tan simple como 2 computadoras conectadas por un solo cable, o tan compleja como Internet. Los componentes se agrupan en 3 categorías:
+
+\begin{itemize}[leftmargin=*]
+	\item \textbf{End devices (dispositivos finales):}
+	      \begin{itemize}
+		      \item Desktop computer, Laptop, Printer
+		      \item IP Phone, Wireless tablet, TelePresence Endpoint
+	      \end{itemize}
+	\item \textbf{Intermediate devices (dispositivos intermedios):}
+	      \begin{itemize}
+		      \item Wireless Router, LAN Switch, Router
+		      \item Multilayer Switch, Firewall Appliance
+	      \end{itemize}
+	\item \textbf{Network media (medios de red):}
+	      \begin{itemize}
+		      \item Wireless Media, LAN Media, WAN Media
+	      \end{itemize}
+\end{itemize}
+
+\subsubsection{End Devices}
+
+Son los dispositivos más conocidos, también llamados \textit{hosts}, y forman la interfaz mediante la cual los usuarios interactúan con la red:
+
+\begin{itemize}[leftmargin=*]
+	\item Computadoras
+	\item Impresoras
+	\item Teléfonos y sistemas de teleconferencia
+	\item Cámaras de seguridad
+	\item Dispositivos móviles
+\end{itemize}
+
+\subsubsection{Check Your Understanding -- Network Components}
+
+\begin{figure}[!ht]
+	\centering
+	\includegraphics[width=0.72\textwidth]{img/02_network_componentes_types_and_connections/question04.png}
+	\caption{Network Components -- Question 04}
+\end{figure}
+
+\begin{figure}[!ht]
+	\centering
+	\includegraphics[width=0.72\textwidth]{img/02_network_componentes_types_and_connections/question05.png}
+	\caption{Network Components -- Question 05}
+\end{figure}
+
+\begin{figure}[!ht]
+	\centering
+	\includegraphics[width=0.72\textwidth]{img/02_network_componentes_types_and_connections/question06.png}
+	\caption{Network Components -- Question 06}
+\end{figure}
+
+\subsection{ISP Connectivity Options}\label{subsec:nb02:isp_connectivity_options}
+
+\subsubsection{ISP Services}
+
+Un \textbf{Internet Service Provider (ISP)} es el vínculo entre la red de una casa y el resto de Internet. Puede operar mediante infraestructura propia o arrendar ancho de banda de otra compañía.
+
+Algunos ofrecen servicios adicionales por suscripción, como cuentas de email, almacenamiento en red, hosting web, respaldos de archivos críticos o dispositivos de seguridad.
+
+\begin{figure}[!ht]
+	\centering
+	\includegraphics[width=0.72\textwidth]{img/02_network_componentes_types_and_connections/isp_services.png}
+	\caption{Servicios ofrecidos por un ISP}
+\end{figure}
+
+\subsubsection{ISP Connections}
+
+La interconexión de diferentes ISPs forma la columna vertebral (\textit{backbone}) de Internet, donde múltiples switches y routers dirigen el flujo de información entre el host origen y el destino.
+
+\begin{figure}[!ht]
+	\centering
+	\includegraphics[width=0.72\textwidth]{img/02_network_componentes_types_and_connections/isp_connections.png}
+	\caption{Conexiones con un ISP}
+\end{figure}
+
+En general se observan dos opciones: la más simple (conectar un equipo directamente al módem) y la habitual (conectar un \textit{integrated router} para brindar acceso a múltiples dispositivos).
+
+\subsubsection{Cable and DSL Connections}
+
+Para hogares y pequeñas oficinas existen 2 opciones muy comunes:
+
+\begin{itemize}[leftmargin=*]
+	\item \textbf{Cable:} Ofrecido por proveedores de televisión por cable. Los datos viajan por el mismo cable coaxial ofreciendo alto ancho de banda; un módem especial separa la señal de datos y proporciona una conexión Ethernet al ordenador.
+	\item \textbf{DSL (Digital Subscriber Line):} Requiere un módem de alta velocidad para separar la señal telefónica y ofrecer una conexión Ethernet. Sobre la línea telefónica se separan 3 canales:
+	      \begin{enumerate}
+		      \item Llamadas telefónicas.
+		      \item Recepción de información (descarga).
+		      \item Envío de información (subida).
+	      \end{enumerate}
+\end{itemize}
+
+\subsubsection{Additional Connectivity Options}
+
+Otras formas de conectarse a un ISP son:
+
+\begin{itemize}[leftmargin=*]
+	\item Cellular
+	\item Satellite
+	\item Dial-up Telephone
+\end{itemize}
+
+\subsubsection{Check Your Understanding -- ISP Connectivity Options}
+
+\begin{figure}[!ht]
+	\centering
+	\includegraphics[width=0.72\textwidth]{img/02_network_componentes_types_and_connections/question07.png}
+	\caption{ISP Connectivity Options -- Question 07}
+\end{figure}
+
+\begin{figure}[!ht]
+	\centering
+	\includegraphics[width=0.72\textwidth]{img/02_network_componentes_types_and_connections/question08.png}
+	\caption{ISP Connectivity Options -- Question 08}
+\end{figure}
+
+\begin{figure}[!ht]
+	\centering
+	\includegraphics[width=0.72\textwidth]{img/02_network_componentes_types_and_connections/question09.png}
+	\caption{ISP Connectivity Options -- Question 09}
+\end{figure}
+
+\subsection{Module Summary \& Evaluation}\label{subsec:nb02:summary}
+
+\begin{figure}[!ht]
+	\centering
+	\includegraphics[width=0.48\textwidth]{img/02_network_componentes_types_and_connections/evaluation01.png}\hfill
+	\includegraphics[width=0.48\textwidth]{img/02_network_componentes_types_and_connections/evaluation02.png}
+	\caption{Evaluación Módulo 02 -- Preguntas 01 y 02}
+\end{figure}
+
+\begin{figure}[!ht]
+	\centering
+	\includegraphics[width=0.48\textwidth]{img/02_network_componentes_types_and_connections/evaluation03.png}\hfill
+	\includegraphics[width=0.48\textwidth]{img/02_network_componentes_types_and_connections/evaluation04.png}
+	\caption{Evaluación Módulo 02 -- Preguntas 03 y 04}
+\end{figure}
+
+\begin{figure}[!ht]
+	\centering
+	\includegraphics[width=0.48\textwidth]{img/02_network_componentes_types_and_connections/evaluation05.png}\hfill
+	\includegraphics[width=0.48\textwidth]{img/02_network_componentes_types_and_connections/evaluation06.png}
+	\caption{Evaluación Módulo 02 -- Preguntas 05 y 06}
+\end{figure}
+
+\begin{figure}[!ht]
+	\centering
+	\includegraphics[width=0.48\textwidth]{img/02_network_componentes_types_and_connections/evaluation07.png}\hfill
+	\includegraphics[width=0.48\textwidth]{img/02_network_componentes_types_and_connections/evaluation08.png}
+	\caption{Evaluación Módulo 02 -- Preguntas 07 y 08}
+\end{figure}
+
+\begin{figure}[!ht]
+	\centering
+	\includegraphics[width=0.48\textwidth]{img/02_network_componentes_types_and_connections/evaluation09.png}\hfill
+	\includegraphics[width=0.48\textwidth]{img/02_network_componentes_types_and_connections/evaluation10.png}
+	\caption{Evaluación Módulo 02 -- Preguntas 09 y 10}
+\end{figure}
+
+\subsection{Diccionario}\label{subsec:nb02:dictionary}
+
+\begin{table}[!ht]
+	\centering
+	\begin{tabularx}{0.8\textwidth}{@{} >{\bfseries}X X @{}}
+		\toprule
+		\rowcolor{csecDark}
+		\textbf{\color{white}English} & \textbf{\color{white}Spanish}      \\
+		\midrule
+		Internet Service Provider     & Proveedor de Servicios de Internet \\
+		Backbone                      & Columna vertebral                  \\
+		\bottomrule
+	\end{tabularx}
+	\caption{Glosario del Módulo 02}
+\end{table}
+\end{document}
