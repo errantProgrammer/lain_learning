@@ -32,10 +32,134 @@
 
 \subsection{Encapsulation and the Ethernet Frame}\label{subsec:nb07:encapsulation}
 
-\textit{Pendiente de desarrollo (secciones previstas: Ethernet Switches, MAC Address Tables, Check Your Understanding).}
+Los tramos de una red de internet son:
+\begin{center}
+	\begin{table}[H]
+		\begin{tabular}{ccl}
+			\toprule
+			Nombre                  & Bytes     & Definición                                                        \\
+			\midrule
+			Preamble                & 7         & Secuencia alterna de bits para sincronizar el reloj del receptor. \\
+			Start Frame Delimeter   & 1         & Marca el fin del preambulo e inicio exacto de la trama.           \\
+			Destination Mac Address & 6         & Dirección física del receptor                                     \\
+			Source MAC Address      & 6         & Dirección física de la interfaz que envía la trama.               \\
+			Length type             & 2         & Indica longitud                                                   \\
+			DATA                    & 46 - 1500 & Paquete de capa 3                                                 \\
+			Frame Check Sequence    & 4         & CRC-32 al final para detectar corrupción en el tránsito           \\
+			\bottomrule
+		\end{tabular}
+		\caption{Campos de una trama Ethernet}\label{tab:ethernet_frame}
+	\end{table}
+\end{center}
+
+\subsubsection{Encapsulation}
+
+Cada mensaje informático se encapsula en un formato específico, llamado \textit{trama}, antes que se envíe a través de la red.
+Un marco, actua como la cubierta del mensaje; proporcionando la dirección del destinatario y del host de origen. El formato
+y el contenido de una trama están determinados por el tipo de mensaje que se envía y el canal sobre el que se comunica.
+
+El protocolo de Internet (IP) es un protocolo con una función similar al ejemplo de envolvente. En la figura, los campos del paquete de Protocolo de Internet versión 6 (IPv6) identifican la fuente del paquete y su destino. IP es responsable de enviar un mensaje desde el origen del mensaje a destino a través de una o más redes.
+
+
+\begin{figure}[H]
+	\centering
+	\includegraphics[width=0.90\textwidth]{img/07_the_access_layer/fields_ipv6.png}
+	\caption{Campos del paquete IPv6}
+	\label{fig:fields_ipv6}
+\end{figure}
+
+\subsubsection{Check your Understanding}
+
+\begin{figure}[H]
+	\centering
+	\includegraphics[width=0.8\textwidth]{img/07_the_access_layer/07_01_question01.png}
+	\caption{Question 01}
+	\label{fig:07_01_question01}
+\end{figure}
+
+\begin{figure}[H]
+	\centering
+	\includegraphics[width=0.8\textwidth]{img/07_the_access_layer/07_01_question02.png}
+	\caption{Question 02}
+	\label{fig:07_01_question02}
+\end{figure}
+
+
+\begin{figure}[H]
+	\centering
+	\includegraphics[width=0.8\textwidth]{img/07_the_access_layer/07_01_question03.png}
+	\caption{Question 03}
+	\label{fig:07_01_question03}
+\end{figure}
+
+\begin{figure}[H]
+	\centering
+	\includegraphics[width=0.8\textwidth]{img/07_the_access_layer/07_01_question04.png}
+	\caption{Question 04}
+	\label{fig:07_01_question04}
+\end{figure}
 
 \subsection{The Access Layer}\label{subsec:nb07:access_layer}
 
-\textit{Pendiente de desarrollo (secciones previstas: Ethernet Switches, MAC Address Tables, Check Your Understanding).}
+\subsubsection{Video - Ethernet Switches}
+
+Los switch ethernet operan en la capa de enlace de datos del modelo OSI,
+esto se debe a que toman las decisiones de envío según la información de la capa dos.
+
+Los switch Ethernet tienen las tablas de direcciones MAC.
+
+\subsubsection{Video - MAC Address Tables}
+
+El switch cuando recibe una trama, revisa la MAC de origen y destino.
+
+Revisa, si conoce alguno de estos, en caso de no conocerlos, lo almacena
+y manda la información a todos los dispostivos que tenga conectado,
+el dispositivo lo recibe, ve que no es su direccion e ignora el resto del mensaje,
+cuando si es correcto manda una confirmación y el switch lo almacena en la tabla de
+direccioens MAC
+
+\subsection{The Access Layer Quiz}\label{subsec:nb07:quiz}
+
+\begin{figure}[h]
+	\centering
+	\includegraphics[width=0.48\textwidth]{img/07_the_access_layer/evaluation01.png}
+	\includegraphics[width=0.48\textwidth]{img/07_the_access_layer/evaluation02.png}
+	\caption{Evaluación Módulo 07 -- Preguntas 01 y 02}
+\end{figure}
+
+\begin{figure}[h]
+	\centering
+	\includegraphics[width=0.48\textwidth]{img/07_the_access_layer/evaluation03.png}
+	\includegraphics[width=0.48\textwidth]{img/07_the_access_layer/evaluation04.png}
+	\caption{Evaluación Módulo 07 -- Preguntas 03 y 04}
+\end{figure}
+
+\begin{figure}[h]
+	\centering
+	\includegraphics[width=0.48\textwidth]{img/07_the_access_layer/evaluation05.png}
+	\includegraphics[width=0.48\textwidth]{img/07_the_access_layer/evaluation06.png}
+	\caption{Evaluación Módulo 07 -- Preguntas 05 y 06}
+\end{figure}
+
+
+\begin{figure}[h]
+	\centering
+	\includegraphics[width=0.48\textwidth,height=0.20\textheight]{img/07_the_access_layer/evaluation07.png}
+	\includegraphics[width=0.48\textwidth]{img/07_the_access_layer/evaluation08.png}
+	\caption{Evaluación Módulo 07 -- Preguntas 07 y 08}
+\end{figure}
+
+\begin{figure}[h]
+	\centering
+	\includegraphics[width=0.48\textwidth]{img/07_the_access_layer/evaluation09.png}
+	\includegraphics[width=0.48\textwidth]{img/07_the_access_layer/evaluation10.png}
+	\caption{Evaluación Módulo 07 -- Preguntas 09 y 10}
+\end{figure}
+
+\begin{figure}[h]
+	\centering
+	\includegraphics[width=0.48\textwidth]{img/07_the_access_layer/evaluation11.png}
+	\caption{Evaluación Módulo 07 -- Pregunta 11}
+\end{figure}
 
 \end{document}
