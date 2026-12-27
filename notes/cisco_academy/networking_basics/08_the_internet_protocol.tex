@@ -1,0 +1,66 @@
+% !TeX program = pdflatex
+% Plantilla base para un apunte teórico / tema individual (notes/<area>/<NN_tema>/topic.tex)
+% Compilar con: make target NAME=<NN_tema>
+\documentclass[../../../main.tex]{subfiles}
+
+\begin{document}
+
+\section{08 The Internet Protocol}
+\label{sec:networking_basics:08_the_internet_protocol}
+\setCustomHeader{{\color{csecPurple}\faBrain}\ \textbf{Notes}}{The Internet Protocol}{\today}
+\setchapterimagepath{notes/cisco_academy/networking_basics}
+
+\sectiontoc
+
+
+\subsection{Introduction}\label{subsec:nb08:introduction}
+
+\subsubsection{What Will I Learn in this Module?}
+
+\begin{csecbox}[type=learning, title={Objetivos del Módulo}]
+	\begin{tabularx}{\textwidth}{@{} >{\bfseries}p{0.38\textwidth} X @{}}
+		\toprule
+		\rowcolor{csecDark}
+		\textbf{\color{white}Topic Title} & \textbf{\color{white}Topic Objective}                     \\
+		\midrule
+		Purpose of an IPv4 Address        & Explain the purpose of and IPv4  address.                 \\
+		\midrule
+		The IPv4 Address Structure        & Explain how IPv4 addresses and subnets are used together. \\
+		\bottomrule
+	\end{tabularx}
+\end{csecbox}
+\subsection{Purpose of an IPv4 Address}
+\subsubsection{The IPv4 Address}
+
+Un host, necesita de una dirección IPv4, para poder participar en Internet, esta dirección es una dirección de red lógica que
+identifica un host en particular. Por lo tanto, este tiene que ser único tanto para una red LAN y por el internet.
+
+Se asigna una dirección IPv4 a la conexión de interfaz de red para un host. Esta conexión suele ser una tarjeta de interfaz de red (NIC).
+
+Y todos los paquetes enviados por internet, tiene que tener la dirección IPv4 de origen y destino, para validar que le llego al dispositivo.
+
+\subsubsection{Octets and Dotted-Decimal Notation}
+
+Toda dirección IPv4, es una cadena de 32 bits, y para simplificar la notación se convierte a 4 bytes
+y cada byte se convierte a un número decimal, separados por un \textbf{punto}.
+\begin{table}[H]
+	\begin{center}
+		\begin{tabular}[c]{ll}
+			Binario & 11010001101001011100100000000001    \\
+			\hline
+			Octetos & 11010001.10100101.11001000.00000001 \\
+			\hline
+			Decimal & 209.165.200.1                       \\
+		\end{tabular}
+	\end{center}
+\end{table}
+
+\subsection{The IPv4 Address Structure}
+
+\subsubsection{The IPv4 Address Structure}
+
+\subsubsection{Networks and Hosts}
+
+\subsubsection{Check Your Understanding}
+
+\end{document}
