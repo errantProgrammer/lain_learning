@@ -1,0 +1,18 @@
+% !TeX program = pdflatex
+% Plantilla base para un módulo o capítulo agrupador (ej: labs/<plataforma>/<modulo>/_module.tex)
+% Compilar con: make module NAME=<modulo>
+\documentclass[../../../main.tex]{subfiles}
+
+\begin{document}
+
+\chapter{Nombre del Módulo}
+\label{chap:<plataforma>:<modulo>}
+\setCustomHeader{{\color{csecPurple}\faGraduationCap}\ \textbf{Plataforma}}{Nombre del Módulo}{\today}
+\setchapterimagepath{labs/<plataforma>/<modulo>}
+
+\chaptertoc
+
+% Incluye cada subtema / reto del módulo:
+% \input{./01_primer_tema.tex}
+
+\end{document}

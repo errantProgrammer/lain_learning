@@ -1,0 +1,19 @@
+
+% !TeX program = pdflatex
+% Plantilla base para el índice maestro de un área/plataforma (notes/<area>/_area.tex o labs/<area>/_area.tex)
+% Compilar con: make area NAME=<area>
+\documentclass[../../main.tex]{subfiles}
+
+\begin{document}
+
+\chapter{Centri}
+\label{chap:<area>}
+\setCustomHeader{{\color{csecCyan}\faFolderOpen}\ \textbf{Centri}}{Apuntes}{\today}
+
+
+\chaptertoc
+
+\subfile{blue_team_junior_analyst_pathway_bunble/_module}
+% \subfile{<reto>/writeup}
+
+\end{document}
