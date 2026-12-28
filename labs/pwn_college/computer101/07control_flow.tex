@@ -6,7 +6,7 @@
 
 \subsection{Video - Registers}
 
-Este video ya se abordo anteriormente en \ref{subsec:video_registers}.
+Este video ya se abordó anteriormente en \ref{subsec:video_registers}.
 
 \subsection{Video - Control Flow}\label{subsec:video_control_flow}
 
@@ -18,11 +18,11 @@ El valor de dicha resta, no se almacena en ningún lugar al que se pueda
 acceder directamente, este actualiza las \textbf{\textit{flag}} internas de la CPU.
 
 \begin{cseccode}[lang=ASM, title={Ejemplo}]
-	cmp rdi, 42             ; Se comprar un valor inmediato
-	cmp QWORD PTR [rsp], 42 ; tambien se puede comparar direcciones de memoria
+	cmp rdi, 42             ; Se compara un valor inmediato
+	cmp QWORD PTR [rsp], 42 ; también se puede comparar direcciones de memoria
 \end{cseccode}
 
-Esto de aquí, calcula internamente \( rdi - 42 \) y la CPU estable un bit
+Esto de aquí, calcula internamente \( rdi - 42 \) y la CPU establece un bit
 especial llamado \textbf{\textit{Zero Flag(ZF)}}, en caso de que la resta
 sea \( 0 \) el valor de \textbf{\textit{ZF}} es \( 1 \), caso contrario va a tomar el valor de \( 0 \).
 
@@ -45,17 +45,14 @@ del registro \textbf{\textit{rdi}}.
 	mov rax, 60
 	syscall
 \end{cseccode}
-\begin{cseccode}[box=flag, title={Flag Capturada}]
-	pwn.college{s9M8ey0NvS8aym8WgNaOwwTzosR.01M0czMywSMycjN4EzW}
-\end{cseccode}
 
 \subsection{Comparing Characters} \label{subsec:comparing_characters}
 
 En el módulo de Stack, se vio que \mintinline{ASM}{[rsp + 16]}
-es un puntero al primero valor
-pasado como parámetro \textbf{\textit{argv[1]}}. Y como vimos en el capitulo anterior \ref{sec:output_and_input}
+es un puntero al primer valor
+pasado como parámetro \textbf{\textit{argv[1]}}. Y como vimos en el capítulo anterior \ref{sec:output_and_input}
 podemos solo utilizar el valor de un solo byte (\mintinline{ASM}{BYTE PTR [rax]}), y con esto podemos realizar
-comparaciones de un solo caracter.
+comparaciones de un solo carácter.
 
 \begin{cseccode}[lang=ASM, title={Solución}]
 	.intel_syntax noprefix
@@ -64,10 +61,6 @@ comparaciones de un solo caracter.
 	setz dil
 	mov rax, 60
 	syscall
-\end{cseccode}
-
-\begin{cseccode}[box=flag, title={Flag Capturada}]
-	pwn.college{EK0Xt5rxYiy5yQWdKCGSVY3dSbL.0FN0czMywSMycjN4EzW}
 \end{cseccode}
 
 \subsection{Conditional Control Flow } \label{subsec:conditional_control_flow}
@@ -112,7 +105,7 @@ Aquí una tabla resumen:
 \end{cseccode}
 
 \textbf{\textit{fail}} es una \textbf{label}, estas no son una instrucción de máquina, sino como indicador para que el CPU
-sepa a que parte tiene que saltar para continuar con la ejecución.
+sepa a qué parte tiene que saltar para continuar con la ejecución.
 
 \begin{cseccode}[lang=ASM, title={}]
 	fail:
@@ -155,11 +148,6 @@ En caso de que no se origine el salto, va a continuar con la ejecución normal.
 	syscall
 \end{cseccode}
 
-\begin{cseccode}[box=flag, title={Flag Capturada}]
-	pwn.college{QZ9khdqQojrEPg_83_78vJ54Ecc.0VN0czMywSMycjN4EzW}
-\end{cseccode}
-
-
 \subsection{Comparing  Strings} \label{subsec:comparing_strings}
 
 Para poder comparar string, se tiene que comparar letra por letra:
@@ -175,33 +163,26 @@ Para poder comparar string, se tiene que comparar letra por letra:
 	cmp BYTE PTR [rax+2], 'S'
 	jne fail
 \end{cseccode}
-\begin{cseccode}[box=flag, title={Flag Capturada}]
-	pwn.college{w_w8UjT_9EaU1ildN9bT0-Y5gF9.0lN0czMywSMycjN4EzW}
-\end{cseccode}
 
 \subsection{Reverse the Password} \label{subsec:reverse_the_password}
 
-Este desafio busca recordar los temas anteriores, como el \mintinline{bash}{objdump}, y lo que hemos visto
-anteriormennte para la comparación de caracteres y el poder leer código en \textbf{\textit{ASM}}.
+Este desafío busca recordar los temas anteriores, como el \mintinline{bash}{objdump}, y lo que hemos visto
+anteriormente para la comparación de caracteres y el poder leer código en \textbf{\textit{ASM}}.
 
 \begin{csecbox}[type=info, title={Consideraciones}]
-	Al momento de realizar comparaciones, tambien se puede hacer con el valor en hexadecimal su valor en ASCII a comparar
+	Al momento de realizar comparaciones, también se puede hacer con el valor en hexadecimal su valor en ASCII a comparar
 
-	\begin{cseccode}[lang=ASM, title={Comparacion con valor en hexadecimal}]
+	\begin{cseccode}[lang=ASM, title={Comparación con valor en hexadecimal}]
 		cmp BYTE PTR [rax], 0x70 ; 0x70 = 112 = 'p'
 	\end{cseccode}
 \end{csecbox}
-
-\begin{cseccode}[box=flag, title={Flag Capturada}]
-	pwn.college{wNjWDbSIItWSvndFqwZshHkx8O-.01N0czMywSMycjN4EzW}
-\end{cseccode}
 
 \subsection{Conditionals Without Conditionals} \label{subsec:conditionals_without_conditionals}
 
 Para poder realizar una serie de condicionales, se suele trabajar con una \textbf{\textit{jump table}}
 en vez de tener una secuencia de condicionales, una detrás de otra.
 
-Si desamblamos un programa vamos a ver algo así:
+Si desensamblamos un programa vamos a ver algo así:
 
 \begin{cseccode}[lang=ASM, title={}]
 	mov    rax, 0                    ; zero out rax
@@ -216,16 +197,13 @@ tabla de saltos.
 En este problema, nos piden:
 \begin{enumerate}
 	\item Encontrar la dirección de la tabla de saltos, con \mintinline{bash}{objdump}
-	\item Con el GDB detectar cual es la dirección correcta a la que tiene que saltar para que salga existosamente.
-	\item calcular el valor correcto, con la siguiente formula \( \text{Índice} = \frac{\text{Dirección Slot}-\text{Dirección Base}}{8} \)
+	\item Con el GDB detectar cuál es la dirección correcta a la que tiene que saltar para que salga exitosamente.
+	\item calcular el valor correcto, con la siguiente fórmula \( \text{Índice} = \frac{\text{Dirección Slot}-\text{Dirección Base}}{8} \)
 \end{enumerate}
-\begin{cseccode}[box=flag, title={Flag Capturada}]
-	pwn.college{QuJcHz6h6ZmYjOh93E_-XKn_J3b.0FO0czMywSMycjN4EzW}
-\end{cseccode}
 
 \subsection{Recognizing Loops} \label{subsec:recognizing_loops}
 
-Un blucle(\textit{loop}) es una secuencia de instrucciones que vuelve atrás para repetirse.
+Un bucle(\textit{loop}) es una secuencia de instrucciones que vuelve atrás para repetirse.
 
 \begin{cseccode}[lang=ASM, title={Ejemplo de un bucle}]
 	loop:
@@ -246,14 +224,10 @@ Y el bucle terminará cuando se cumpla alguna de las condiciones.
 
 En este problema, nos piden:
 \begin{enumerate}
-	\item Detectar en que parte se encuentra el bucle con \mintinline{bash}{objdump}.
-	\item Detectar donde se esta almacenando la contraseña.
-	\item Traducir la contraseña escrita en formato hexadecimal, a codigo ASCII cada caracter.
+	\item Detectar en qué parte se encuentra el bucle con \mintinline{bash}{objdump}.
+	\item Detectar dónde se está almacenando la contraseña.
+	\item Traducir la contraseña escrita en formato hexadecimal, a código ASCII cada carácter.
 \end{enumerate}
-
-\begin{cseccode}[box=flag, title={Flag Capturada}]
-	pwn.college{0Ae7WQpSJ7pA143bEe4QwhsamaT.0VO0czMywSMycjN4EzW}
-\end{cseccode}
 
 \subsection{Writing Loops} \label{subsec:writing_loops}
 
@@ -261,7 +235,7 @@ Todo bucle necesita 3 elementos:
 
 \begin{enumerate}
 	\item Donde se encuentra actualmente.
-	\item Cuánto se ha avanzando.
+	\item Cuánto se ha avanzado.
 	\item Cuál es la condición de salida.
 \end{enumerate}
 \begin{cseccode}[lang=ASM, title={}]
@@ -279,10 +253,6 @@ Todo bucle necesita 3 elementos:
 	sucess:
 	mov rax, 60
 	syscall
-\end{cseccode}
-
-\begin{cseccode}[box=flag, title={Flag Capturada}]
-	pwn.college{kGPHs9T6Bo2idpKHvjEQsY42zj9.0lNyQTNywSMycjN4EzW}
 \end{cseccode}
 
 \subsection{Writing From a Shared Library} \label{subsec:writing_from_a_shared_library}
@@ -325,7 +295,7 @@ las convenciones de llamada(\textbf{\textit{calling convention}}).
 	\begin{center}
 		\begin{tabular}[c]{l|l}
 			\hline
-			\multicolumn{1}{c|}{\textbf{Registo}} &
+			\multicolumn{1}{c|}{\textbf{Registro}} &
 			\multicolumn{1}{c}{\textbf{Función al incorporarse}}                        \\
 			\hline
 			rdi                                   & Primer argumento                    \\
@@ -358,10 +328,6 @@ las convenciones de llamada(\textbf{\textit{calling convention}}).
 	syscall
 \end{cseccode}
 
-\begin{cseccode}[box=flag, title={Flag Capturada}]
-	pwn.college{czNSI3Wb6ITRsHns0b4elyvyfC4.0FN1kDNywSMycjN4EzW}
-\end{cseccode}
-
 \subsection{Returning a Value} \label{subsec:returning_a_value}
 
 En la sección anterior \ref{subsec:writing_from_a_shared_library},
@@ -380,15 +346,11 @@ En la convención de llamada de Linux x86-64, el valor de retorno se almacena en
 	ret
 \end{cseccode}
 
-\begin{cseccode}[box=flag, title={Flag Capturada}]
-	pwn.college{YN5HsO6b9fLKQ2xnlOQ3Xuhap7L.0VN1kDNywSMycjN4EzW}
-\end{cseccode}
-
 \subsection{Calling Through a Pointer} \label{subsec:calling_through_a_pointer}
 
 Para este caso, se esta pasando la ubicación de la función a llamar, en el registro
 \mintinline{ASM}{rdi}, y dicha ubicación es un valor de 64 bits que nos indica la
-ubicación de un framgento de código en la memoria.
+ubicación de un fragmento de código en la memoria.
 
 \begin{cseccode}[lang=ASM, title={}]
 	.intel_syntax noprefix
@@ -398,11 +360,8 @@ ubicación de un framgento de código en la memoria.
 	ret
 \end{cseccode}
 
-\begin{cseccode}[box=flag, title={Flag Capturada}]
-	pwn.college{sOlh7rNWQ3zTmxtLr38hoQqTUtR.0lN1kDNywSMycjN4EzW}
-\end{cseccode}
 \subsection{Calling Through a Pointer with an Argument} \label{subsec:calling_through_a_pointer_with_an_argument}
-En este desafio, el valor de \mintinline{ASM}{rdi}, contiene el valor
+En este desafío, el valor de \mintinline{ASM}{rdi}, contiene el valor
 de la función, y a la vez si queremos pasar un valor a la función, este va a seguir
 el las convenciones de llamada.
 
@@ -416,14 +375,10 @@ el las convenciones de llamada.
 	ret
 \end{cseccode}
 
-\begin{cseccode}[box=flag, title={Flag Capturada}]
-	pwn.college{MLa5ffWiEMfwwHnZtH81on1VqGd.01N1kDNywSMycjN4EzW}
-\end{cseccode}
-
 \subsection{Saving Caller - Saved Registers} \label{subsec:saving_caller_saved_registers}
 
-En la arquitectura x86-64, todos los programas comparten los mismo 16 registros
-por lo que la convención a llamada, establecen reglas estrictas sobre quién es
+En la arquitectura x86-64, todos los programas comparten los mismos 16 registros
+por lo que las convenciones de llamada establecen reglas estrictas sobre quién es
 responsable de preservar los datos al invocar la función.
 
 \begin{itemize}
@@ -466,9 +421,6 @@ responsable de preservar los datos al invocar la función.
 	call rsi
 	ret
 \end{cseccode}
-\begin{cseccode}[box=flag, title={Flag Capturada}]
-	pwn.college{kJ2f8vc_wNmA_iDpjBMeWLfv8Cr.0FM4kDNywSMycjN4EzW}
-\end{cseccode}
 
 \subsection{Saving Callee - Saved Registers} \label{subsec:saving_callee_saved_registers}
 
@@ -503,9 +455,5 @@ La regla es: cuando tu función quiera utilizar estos registros, guárdalos (pus
 	pop rbp
 	pop rbx
 	ret
-\end{cseccode}
-
-\begin{cseccode}[box=flag, title={Flag Capturada}]
-	pwn.college{UlHPPFUtUyQeov-6iT9TeCx0MLT.0VM4kDNywSMycjN4EzW}
 \end{cseccode}
 

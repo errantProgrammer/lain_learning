@@ -10,37 +10,52 @@
 \begin{document}
 
 % ================================================================================
-% Portada Principal
+% Portada Principal — Protocol 7 // The Wired
 % ================================================================================
 \begin{titlepage}
 	\begin{tikzpicture}[remember picture,overlay]
-		\fill[csecNavy] (current page.north east) -- ([xshift=-6.5cm]current page.north east) -- ([yshift=-4.2cm]current page.north east) -- cycle;
-		\fill[csecCyan] ([xshift=-6.5cm]current page.north east) -- ([xshift=-6.9cm]current page.north east) -- ([yshift=-4.5cm]current page.north east) -- ([yshift=-4.2cm]current page.north east) -- cycle;
-		\fill[csecNavy] (current page.south west) -- ([xshift=6.5cm]current page.south west) -- ([yshift=4.2cm]current page.south west) -- cycle;
-		\fill[csecCyan] ([xshift=6.5cm]current page.south west) -- ([xshift=6.9cm]current page.south west) -- ([yshift=4.5cm]current page.south west) -- ([yshift=4.2cm]current page.south west) -- cycle;
-		\draw[csecBorder, line width=0.6pt] ([xshift=1.2cm, yshift=-1.2cm]current page.north west) rectangle ([xshift=-1.2cm, yshift=1.2cm]current page.south east);
+		\draw[csecBorder, line width=0.5pt] ([xshift=1.4cm, yshift=-1.4cm]current page.north west) rectangle ([xshift=-1.4cm, yshift=1.4cm]current page.south east);
+		% Corner registration ticks
+		\draw[csecCyan, line width=1.6pt] ([xshift=1.4cm, yshift=-1.4cm]current page.north west) -- ++(0.9cm,0);
+		\draw[csecCyan, line width=1.6pt] ([xshift=1.4cm, yshift=-1.4cm]current page.north west) -- ++(0,-0.9cm);
+		\draw[csecCyan, line width=1.6pt] ([xshift=-1.4cm, yshift=1.4cm]current page.south east) -- ++(-0.9cm,0);
+		\draw[csecCyan, line width=1.6pt] ([xshift=-1.4cm, yshift=1.4cm]current page.south east) -- ++(0,0.9cm);
+		\draw[csecDark, line width=1.2pt] ([xshift=-1.4cm, yshift=-1.4cm]current page.north east) -- ++(-0.6cm,0);
+		\draw[csecDark, line width=1.2pt] ([xshift=-1.4cm, yshift=-1.4cm]current page.north east) -- ++(0,-0.6cm);
+		\draw[csecDark, line width=1.2pt] ([xshift=1.4cm, yshift=1.4cm]current page.south west) -- ++(0.6cm,0);
+		\draw[csecDark, line width=1.2pt] ([xshift=1.4cm, yshift=1.4cm]current page.south west) -- ++(0,0.6cm);
 	\end{tikzpicture}
 
 	\centering
-	\vspace*{2.8cm}
+	\vspace*{2.6cm}
 
+	{\ttfamily\footnotesize\color{csecCyan} LAYER 00 // PROTOCOL 7 // KNOWLEDGE BASE}\par
+	\vspace{0.6cm}
 	{\fontsize{34}{40}\selectfont \textbf{\color{csecDark}CYBERSECURITY}}\par
-	\vspace{0.2cm}
-	{\fontsize{26}{32}\selectfont \color{csecCyan}\textbf{NOTES, LABS \& WRITEUPS}}\par
-	\vspace{1.8cm}
+	\vspace{0.25cm}
+	{\fontsize{22}{28}\selectfont \ttfamily\color{csecMuted}\textbf{NOTES, LABS \& WRITEUPS}}\par
+	\vspace{0.8cm}
+	{\color{csecDark}\rule{0.35\textwidth}{0.8pt}}\par
+	\vspace{1.4cm}
 
 	\begin{tcolorbox}[
 			enhanced,
-			colback=csecLight,
+			colback=white,
 			colframe=csecBorder,
-			boxrule=0.8pt,
-			arc=5pt,
+			boxrule=0.5pt,
+			arc=0pt,
 			width=0.85\textwidth,
-			top=14pt, bottom=14pt, left=14pt, right=14pt
+			top=12pt, bottom=12pt, left=14pt, right=14pt,
+			overlay={
+				\draw[csecCyan, line width=1.2pt] (frame.north west) -- ++(8pt,0);
+				\draw[csecCyan, line width=1.2pt] (frame.north west) -- ++(0,-8pt);
+				\draw[csecCyan, line width=1.2pt] (frame.south east) -- ++(-8pt,0);
+				\draw[csecCyan, line width=1.2pt] (frame.south east) -- ++(0,8pt);
+			}
 		]
 		\centering
-		{\normalsize \textbf{\color{csecDark}Áreas y Plataformas}}\par
-		\vspace{12pt}
+		{\ttfamily\footnotesize\textbf{\color{csecMuted} // ÁREAS Y PLATAFORMAS}}\par
+		\vspace{10pt}
 		\platformBadge{pwn.college} \hspace{4pt}
 		\platformBadge{HackTheBox} \hspace{4pt}
 		\platformBadge{TryHackMe} \hspace{4pt}
@@ -52,9 +67,9 @@
 
 	\begin{minipage}{0.75\textwidth}
 		\centering
-		{\Large \textbf{\color{csecDark}errantprogrammer}}\par
+		{\large \ttfamily\textbf{\color{csecDark}errantprogrammer}}\par
 		\vspace{0.3cm}
-		{\footnotesize \color{csecCyan}\textbf{v2.0 (2026)} \quad \color{csecBorder}\textbar\quad \color{csecMuted}\today}
+		{\footnotesize\ttfamily \color{csecCyan}\textbf{v2.0 (2026)} \quad \color{csecBorder}\textbar\quad \color{csecMuted}\today}
 	\end{minipage}
 	\vspace*{1.2cm}
 \end{titlepage}

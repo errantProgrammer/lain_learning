@@ -40,7 +40,7 @@ Los tramos de una red de internet son:
 			Nombre                  & Bytes     & Definición                                                        \\
 			\midrule
 			Preamble                & 7         & Secuencia alterna de bits para sincronizar el reloj del receptor. \\
-			Start Frame Delimeter   & 1         & Marca el fin del preambulo e inicio exacto de la trama.           \\
+			Start Frame Delimiter   & 1         & Marca el fin del preámbulo e inicio exacto de la trama.           \\
 			Destination Mac Address & 6         & Dirección física del receptor                                     \\
 			Source MAC Address      & 6         & Dirección física de la interfaz que envía la trama.               \\
 			Length type             & 2         & Indica longitud                                                   \\
@@ -55,7 +55,7 @@ Los tramos de una red de internet son:
 \subsubsection{Encapsulation}
 
 Cada mensaje informático se encapsula en un formato específico, llamado \textit{trama}, antes que se envíe a través de la red.
-Un marco, actua como la cubierta del mensaje; proporcionando la dirección del destinatario y del host de origen. El formato
+Un marco actúa como la cubierta del mensaje; proporcionando la dirección del destinatario y del host de origen. El formato
 y el contenido de una trama están determinados por el tipo de mensaje que se envía y el canal sobre el que se comunica.
 
 El protocolo de Internet (IP) es un protocolo con una función similar al ejemplo de envolvente. En la figura, los campos del paquete de Protocolo de Internet versión 6 (IPv6) identifican la fuente del paquete y su destino. IP es responsable de enviar un mensaje desde el origen del mensaje a destino a través de una o más redes.
@@ -113,10 +113,10 @@ Los switch Ethernet tienen las tablas de direcciones MAC.
 El switch cuando recibe una trama, revisa la MAC de origen y destino.
 
 Revisa, si conoce alguno de estos, en caso de no conocerlos, lo almacena
-y manda la información a todos los dispostivos que tenga conectado,
-el dispositivo lo recibe, ve que no es su direccion e ignora el resto del mensaje,
-cuando si es correcto manda una confirmación y el switch lo almacena en la tabla de
-direccioens MAC
+y manda la información a todos los dispositivos que tenga conectados,
+el dispositivo lo recibe, ve que no es su dirección e ignora el resto del mensaje,
+cuando sí es correcto manda una confirmación y el switch lo almacena en la tabla de
+direcciones MAC
 
 \subsection{The Access Layer Quiz}\label{subsec:nb07:quiz}
 

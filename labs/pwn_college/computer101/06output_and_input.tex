@@ -21,10 +21,9 @@ especificar que el valor de \mintinline{asm}{mov rdi, 42}. Ahora para poder
 ejecutar la llamada al sistema de \textit{\textbf{write}}, tenemos que
 establecer el valor de rdi en 1 o en 2.
 
-
 Ahora, este no es el único parámetro que requiere la instrucción
-\textit{\textbf{write}}, esta también necesita saber en que parte de la memoria
-esta el texto y cuantos caracteres vamos a leer. Similar a como sería una
+\textit{\textbf{write}}, esta también necesita saber en qué parte de la memoria
+está el texto y cuántos caracteres vamos a leer. Similar a como sería una
 función en C:
 
 \begin{cseccode}[lang=C, title={Ejemplo de la función write}]
@@ -33,7 +32,7 @@ función en C:
 	write(1, memory address,10)
 \end{cseccode}
 
-Ahora, por estándar, esto de aquí ya esta definido:
+Ahora, por estándar, esto de aquí ya está definido:
 
 \begin{itemize}
 	\item El primer parámetro siempre será \textit{\textbf{rdi}}.
@@ -49,12 +48,7 @@ Ahora, por estándar, esto de aquí ya esta definido:
 	syscall
 \end{cseccode}
 
-\begin{cseccode}[box=flag, title={Flag Capturada}]
-	pwn.college{MkMD83Ee-aMqL23-gYH-nLVAcvF.QXwUTN2wSMycjN4EzW}
-\end{cseccode}
-
 \subsection{Chaining Syscalls}\label{subsec:chaining_syscalls}
-
 
 En el código anterior, si lo compilamos y ejecutamos, vamos a ver que el
 programa se detiene, para que se no bloquee, se tiene que agregar la llamada
@@ -71,14 +65,10 @@ de salida.
 	syscall
 \end{cseccode}
 
-\begin{cseccode}[box=flag, title={Flag Capturada}]
-	pwn.college{k3RvbIqmOS-vpMk7rE2EgfBpya-.QXxUTN2wSMycjN4EzW}
-\end{cseccode}
-
 \subsection{Writing String}\label{subsec:writing_string}
 
-Práctica para poder leer, más de un solo caracter, ya que en el ejemplo del
-capitulo \ref{subsec:writing_output}, es para un solo digito, en este caso
+Práctica para poder leer, más de un solo carácter, ya que en el ejemplo del
+capítulo \ref{subsec:writing_output}, es para un solo dígito, en este caso
 solo se tendría que cambiar el valor de \textit{\textbf{rdx}}
 
 \begin{cseccode}[lang=ASM, title={}]
@@ -92,10 +82,6 @@ solo se tendría que cambiar el valor de \textit{\textbf{rdx}}
 	syscall
 \end{cseccode}
 
-\begin{cseccode}[box=flag, title={Flag Capturada}]
-	pwn.college{g79tV7cz1AjIFS6t816QBs5NXqM.01NzEDMxwSMycjN4EzW}
-\end{cseccode}
-
 \subsection{Reading Data}\label{subsec:reading_data}
 
 Ahora para poder leer, vamos a usar de ejemplo como es en el lenguaje C.
@@ -104,8 +90,7 @@ Ahora para poder leer, vamos a usar de ejemplo como es en el lenguaje C.
 	read(0,some_address,5)
 \end{cseccode}
 
-En este caso, como vemos a partir de \textit{some\_address} se va a empezar a
-a rellenar, hasta leer los primeros 5 caracteres del texto.
+En este caso, como vemos a partir de \textit{some\_address} se va a empezar a rellenar, hasta leer los primeros 5 caracteres del texto.
 
 \begin{verbatim}
        Address      | Contents
@@ -117,7 +102,7 @@ a rellenar, hasta leer los primeros 5 caracteres del texto.
 | some_address+4    | 4f       |
 +-------------------+----------+
 \end{verbatim}
-Aquí un ejemplo de su como sería leer, e imprimir un texto de 128 caracteres:
+Aquí un ejemplo de cómo sería leer, e imprimir un texto de 128 caracteres:
 \begin{cseccode}[lang=ASM, title={}]
 	mov rax , 0
 	mov rdi , 0
@@ -135,18 +120,14 @@ Aquí un ejemplo de su como sería leer, e imprimir un texto de 128 caracteres:
 	syscall
 \end{cseccode}
 
-\begin{cseccode}[box=flag, title={Flag Capturada}]
-	pwn.college{8hX8fIcaF2n1GfRHFQCGNA0JmKl.0FNwUTNxwSMycjN4EzW}
-\end{cseccode}
-
 \subsection{Reading Exactly}\label{subsec:reading_exactly}
 
 Ahora, anteriormente como hemos visto anteriormente, hemos leído y escrito
-un mensaje de 128 caracteres, pero no siempre vamos a saber cuantos caracteres
+un mensaje de 128 caracteres, pero no siempre vamos a saber cuántos caracteres
 puede tener el texto que vamos a leer.
 
-La funcion \textit{\textbf{read}}, nos regresa el valor de la cantidad de
-caracteres que realmente a leído, y este se almacena en \textit{\textbf{rax}}.
+La función \textit{\textbf{read}}, nos regresa el valor de la cantidad de
+caracteres que realmente ha leído, y este se almacena en \textit{\textbf{rax}}.
 
 \begin{cseccode}[lang=ASM, title={}]
 	mov rax , 0
@@ -166,13 +147,9 @@ caracteres que realmente a leído, y este se almacena en \textit{\textbf{rax}}.
 	syscall
 \end{cseccode}
 
-\begin{cseccode}[box=flag, title={Flag Capturada}]
-	pwn.college{8tnm880ONdKT9_M4-W93McmxZWn.0VM4ATNywSMycjN4EzW}
-\end{cseccode}
-
 \subsection{Opening Files}\label{subsec:opening_files}
 
-Para abrir un archivo, que se encuentre en algun lugar de nuestro disco, vamos
+Para abrir un archivo, que se encuentre en algún lugar de nuestro disco, vamos
 a necesitar acceso a dicho archivo, para esto necesitamos abrirlo.
 
 \begin{cseccode}[lang=C, title={Open file}]
@@ -180,7 +157,7 @@ a necesitar acceso a dicho archivo, para esto necesitamos abrirlo.
 \end{cseccode}
 
 Ahora similar a la función \textit{\textbf{read}}, la función \textit{\textbf{open}}
-nos esta devolviendo un valor en \textit{\textbf{rax}}, el cual contiene
+nos está devolviendo un valor en \textit{\textbf{rax}}, el cual contiene
 el \textit{\textbf{fd}} del archivo que acabamos de leer, y se tiene que usar
 este de aquí para poder leer el archivo.
 
@@ -208,18 +185,14 @@ este de aquí para poder leer el archivo.
 \end{cseccode}
 
 \begin{csecbox}[type=info, title={Nota Informativa}]
-	En este caso, se esta pasando la dirección del archivo, como parametro,por eso es que se lee
+	En este caso, se está pasando la dirección del archivo, como parámetro, por eso es que se lee
 	desde \textit{\textbf{rsp + 16}}.
 \end{csecbox}
 
-\begin{cseccode}[box=flag, title={Flag Capturada}]
-	pwn.college{UYeD1OtcieFHPjdDycMVcs0l_aj.0VM0czMywSMycjN4EzW}
-\end{cseccode}
-
 \subsection{Hardcoding the Filename}\label{subsec:hardcoding_the_filename}
 
-En el caso anterio \ref{subsec:opening_files}, pasamos el valor del
-archivo como parametros, pero si queremos pasar el nombre de un archivo fijo,
+En el caso anterior \ref{subsec:opening_files}, pasamos el valor del
+archivo como parámetros, pero si queremos pasar el nombre de un archivo fijo,
 sería de la siguiente manera.
 
 \begin{cseccode}[lang=ASM, title={}]
@@ -254,18 +227,14 @@ sería de la siguiente manera.
 	syscall
 \end{cseccode}
 
-\begin{cseccode}[box=flag, title={Flag Capturada}]
-	pwn.college{ksqeBnvOJWvAvIls3V_A_gdsD9k.0lM0czMywSMycjN4EzW}
-\end{cseccode}
-
 \subsection{RIP - Relative Strings}\label{subsec:rip_relative_strings}
 
 El problema que presentamos en la sección anterior
 \ref{subsec:hardcoding_the_filename}, es que si escribimos un error al escribir
-la dirección del texto, sería muy teidoso encontrar su error, o si el nombre
+la dirección del texto, sería muy tedioso encontrar su error, o si el nombre
 del archivo es muy largo.
 
-Por lo que, en el código ensamblador, se puede contener bytes que no esten
+Por lo que, en el código ensamblador, se puede contener bytes que no estén
 destinados a ejecutarse, estos serían colocados después de la llamada al
 sistema \textbf{\textit{exit}}.
 
@@ -279,7 +248,7 @@ sistema \textbf{\textit{exit}}.
 \end{cseccode}
 
 En este caso, la directiva \textbf{\textit{.asciz}} va a contener los bytes de
-la cadena, junto con el 0 de la termincación.
+la cadena, junto con el 0 de la terminación.
 
 Y la etiqueta \textbf{\textit{path}} marca donde comienzan esos bytes.
 
@@ -295,12 +264,12 @@ esto de aquí:
 	.asciz "/flag"
 \end{cseccode}
 
-Esto de aquí no funciona, porque ahora los programas con compilados por un tema
-de seguridad, lo que impide conocer en que parte de la memoria es que se
+Esto de aquí no funciona, porque ahora los programas son compilados por un tema
+de seguridad, lo que impide conocer en qué parte de la memoria es que se
 encuentra almacenado.
 
 Para esto de aquí, se creo el
-\textit{Instruction Pointer Relative Addressing(Dirección Relativo al Puntero de Instrucción)}
+\textit{Instruction Pointer Relative Addressing(Dirección Relativa al Puntero de Instrucción)}
 El puntero de instrucción \textbf{\textit{rip}}, va a contener la dirección
 de la siguiente instrucción que se ejecutará en la CPU.
 
@@ -314,12 +283,12 @@ de la siguiente instrucción que se ejecutará en la CPU.
 \end{cseccode}
 
 Esto último presenta el problema que el valor de \textbf{\textit{rdi}}, va a ser \textbf{\textit{"/flag"}},
-no la dirección de memoria donde este esta almacenado, para esto se
-tiene que utilizar el la instrucción \textbf{\textit{lea}}.
+no la dirección de memoria donde este está almacenado, para esto se
+tiene que utilizar la instrucción \textbf{\textit{lea}}.
 
 La instrucción \textbf{\textit{lea}}\textit{(Load Effective Address)}, permitiendo
-que se haga referencia a que la CPU calcula todas las operacoines necesarias,
-como sumar un desplamazamiento al puntero de instrucción.
+que se haga referencia a que la CPU calcula todas las operaciones necesarias,
+como sumar un desplazamiento al puntero de instrucción.
 
 \begin{cseccode}[lang=ASM, title={}]
 	_start:
@@ -358,6 +327,3 @@ como sumar un desplamazamiento al puntero de instrucción.
 	.asciz "/flag"
 \end{cseccode}
 
-\begin{cseccode}[box=flag, title={Flag Capturada}]
-	pwn.college{c45qx3vAQJ53UI51AOM6qFuPtYE.01N3ATNywSMycjN4EzW}
-\end{cseccode}

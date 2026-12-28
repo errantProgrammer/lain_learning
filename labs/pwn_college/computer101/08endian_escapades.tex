@@ -4,20 +4,20 @@
 
 \sectiontoc
 
-\subsection{Texto - Litte-Endian}\label{subsec:litte_endian}
+\subsection{Texto - Little-Endian}\label{subsec:litte_endian}
 
 Cualquier valor que ocupe más de un byte, se divide en bytes individuales
 para poder almacenarse en memoria, ya que la memoria se direcciona byte a byte.
 
 La mayoría de las arquitecturas almacenan el dígito \textit{menos significativo} a la izquierda
 y el \textit{más significativo} a la derecha. Un ejemplo sería el \( 0x1234 \), se
-almacenaría como \( 34 \) \( 12 \). A este tipo de arquitecturas se les denomina Litte-Endian.
-Esto de aquí, se realiza por las siguiente manera:
+almacenaría como \( 34 \) \( 12 \). A este tipo de arquitecturas se les denomina Little-Endian.
+Esto de aquí, se realiza de la siguiente manera:
 
 \begin{enumerate}
-	\item Las mayoría de las operaciones aritméticas, se realiza partiendo del \textit{litte\_endian} y esto que los componentes electrónicos sea más natural.
+	\item La mayoría de las operaciones aritméticas se realiza partiendo del \textit{little\_endian} y esto hace que para los componentes electrónicos sea más natural.
 	\item La dirección de un valor es la dirección de su byte menor, por lo que leer 1 byte o 2 bytes,
-	      equivale a la misma dirección, simplemente se lee menos bytes.
+	      equivale a la misma dirección, simplemente se leen menos bytes.
 \end{enumerate}
 
 \begin{table}[H]
@@ -43,7 +43,7 @@ Esto de aquí, se realiza por las siguiente manera:
 
 \subsection{Texto - Memory Order and Register Values}\label{subsec:memory_order_and_register_values}
 
-El punto en el que es más facil confundirse es la forma entre el orden de la
+El punto en el que es más fácil confundirse es la forma entre el orden de la
 memoria y el valor que se imprime desde un registro.
 
 Esto no importa en sí, puesto que \textbf{\textit{x86}} lo organiza y
@@ -61,13 +61,13 @@ maneja por nosotros.
 			\bottomrule
 		\end{tabular}
 	\end{center}
-	\caption{Ejemplo de como se almacena}\label{tab:example_store_number_little_endian}
+	\caption{Ejemplo de cómo se almacena}\label{tab:example_store_number_little_endian}
 \end{table}
 
 \subsection{Texto - Bytes, Words, and Friends}\label{subsec:bytes_words_and_friends}
 
 En x86 se va a estar trabajando siempre con diferentes tamaños de \textit{bits},
-\( 2,4,6\ u \ 8 \), y es bueno concerlo porque siempre vamos a estar
+\( 2,4,6\ u \ 8 \), y es bueno conocerlo porque siempre vamos a estar
 trabajando con ellos:
 
 \begin{table}[htbp]
@@ -91,7 +91,7 @@ trabajando con ellos:
 
 \subsection{Sign Extension}\label{subsec:sign_extension}
 
-Cuando tenemos un valor pequeños se copia en un registro más grande, ya sea con signo o sin singo.
+Cuando tenemos un valor pequeño se copia en un registro más grande, ya sea con signo o sin signo.
 
 \begin{itemize}
 	\item Si es sin signo, se completa con \( 0x00 \).
@@ -102,25 +102,18 @@ Cuando tenemos un valor pequeños se copia en un registro más grande, ya sea co
 	movsx rax, BYTE PTR [rdi]
 \end{cseccode}
 
-\begin{cseccode}[box=flag, title={Flag Capturada}]
-	pwn.college{Usl3_X2rxpybRnMEdg3QKPujgYD.0FO3ATNywSMycjN4EzW}
-\end{cseccode}
-
-\subsection{Litte-Endian Bytes}\label{subsec:litte_endian_bytes}
+\subsection{Little-Endian Bytes}\label{subsec:litte_endian_bytes}
 Esta sección busca poner a prueba lo aprendido y utiliza una nueva instrucción, para poder cargar
 un \textbf{QWORD} con la instrucción \mintinline{ASM}{movabs}.
 
 Ya que un \mintinline{ASM}{mov} normal solo copia los 32 bits, pero con \mintinline{ASM}{movabs},
 vamos a estar pasando los 64 bits.
 
-\begin{cseccode}[box=flag, title={Flag Capturada}]
-	pwn.college{s2JCuuYszW9MKQG8WFMrqLdbwEV.0VM0ATNywSMycjN4EzW}
-\end{cseccode}
 \subsection{Qword by Qword}\label{subsec:qword_by_qword}
 
-Si bien podemos tener un máximo de 8 caracters almacenados, en un \textbf{QWORD},
+Si bien podemos tener un máximo de 8 caracteres almacenados, en un \textbf{QWORD},
 no siempre es así, se puede tener mensajes de una mayor cantidad, para esto
-se concatena los valores
+se concatenan los valores
 
 \begin{table}[htbp]
 	\begin{center}
@@ -173,22 +166,13 @@ y luego otro \mintinline{ASM}{mov rsi, [rdi + 8]; 0x504f4e4d4c4b4a49}.
 Así pues, para reconstruir un valor más largo: mantén las palabras cuádruples
 en el orden en que las recibes, pero invierte el orden de los bytes dentro de cada una.
 
-\begin{cseccode}[box=flag, title={Flag Capturada}]
-	pwn.college{kcC8Wxt3QAJTSSfPPCsO8a0bnOP.0lM0ATNywSMycjN4EzW}
-\end{cseccode}
-
 \subsection{Dword by Dword}\label{subsec:dword_by_dword}
 
 El orden de los bytes no es exclusivo de los valores de 64 bits, esto
 también pasa en 32 bits.
 
-Por ejemplo , si \mintinline{ASM}{rdi} a punta a la memoria q contiene estos valores \( (11\ 22\ 33\ 44\ 55\ 66\ 77\ 88) \), si lo queremos
-pasa a los registros \mintinline{ASM}{esi, edx}, estos tendrían los siguiente valores \( 0x44332211 \) y \( 0x88776655 \) respectivamente
-
-
-\begin{cseccode}[box=flag, title={Flag Capturada}]
-	pwn.college{EKih6ki-vv_nq6tzkmC3JU6Y0ct.01M0ATNywSMycjN4EzW}
-\end{cseccode}
+Por ejemplo , si \mintinline{ASM}{rdi} apunta a la memoria que contiene estos valores \( (11\ 22\ 33\ 44\ 55\ 66\ 77\ 88) \), si lo queremos
+pasar a los registros \mintinline{ASM}{esi, edx}, estos tendrían los siguientes valores \( 0x44332211 \) y \( 0x88776655 \) respectivamente
 
 \subsection{Word by Word}\label{subsec:word_by_word}
 
@@ -197,34 +181,21 @@ Cuando se lee una palabra, se intercambian sus dos bytes; las palabras se mantie
 en el orden de las direcciones. (Y en una lectura de un solo byte no hay nada que intercambiar,
 por lo que los bytes individuales nunca necesitan corrección de endianidad).
 
-\begin{cseccode}[box=flag, title={Flag Capturada}]
-	pwn.college{Qzj9-W0xDgq6uCYPruerxxOnQo4.0FN0ATNywSMycjN4EzW}
-\end{cseccode}
 \subsection{Bytes by Bytes}\label{subsec:bytes_by_bytes}
 Y aquí está la clave. Un solo byte no tiene ningún orden que invertir, por lo que
 los valores inmediatos son los caracteres, que ya están en orden: 0x41 es simplemente «A».
 Dieciséis comparaciones de bytes y sin necesidad alguna de corregir el endianismo.
 
-\begin{cseccode}[box=flag, title={Flag Capturada}]
-	pwn.college{QMWGdiuJfVL5j_dUt82O52ZQ0Eh.0VN0ATNywSMycjN4EzW}
-\end{cseccode}
-
 \subsection{Cracking a Struct}\label{subsec:cracking_a_struct}
 
 Este sirve de ejemplo, donde lo que busca es que en código real de un programa, este no
-pasa por suele trabajarse así, suelen ser \textit{structs}, y aquí se esta realizando
-un ejemplo de como sería si se trabajase con alguna de estas.
+suele trabajarse así, suelen ser \textit{structs}, y aquí se está realizando
+un ejemplo de cómo sería si se trabajase con alguna de estas.
 
-\begin{cseccode}[box=flag, title={Flag Capturada}]
-	pwn.college{Afr8ZSVIZlY8xfSx9FmvfLAX0PE.0lN0ATNywSMycjN4EzW}
-\end{cseccode}
 \subsection{Scrambled Struct}\label{subsec:scrambled_struct}
 
-En este caso a comparacion del anterio \ref{subsec:cracking_a_struct} el orden
+En este caso a comparación del anterior \ref{subsec:cracking_a_struct} el orden
 en que se encuentran en memoria no garantiza que estén en un orden y el orden en que aparecen las ubicaciones de
-las comparaciones no tiene nada que ver en como está realmente los bytes en memoria.
+las comparaciones no tiene nada que ver con cómo están realmente los bytes en memoria.
 
 Ahora se tiene que leer su desplazamiento a partir de la carga \mintinline{ASM}{[rdi + X]}.
-\begin{cseccode}[box=flag, title={Flag Capturada}]
-	pwn.college{kuRnS0h1TPqyxufEcfKfJRNnDVt.01N0ATNywSMycjN4EzW}
-\end{cseccode}
