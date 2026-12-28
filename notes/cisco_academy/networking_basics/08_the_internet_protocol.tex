@@ -56,11 +56,104 @@ y cada byte se convierte a un número decimal, separados por un \textbf{punto}.
 \end{table}
 
 \subsection{The IPv4 Address Structure}
-
 \subsubsection{The IPv4 Address Structure}
+
+Cuando se habla de IPs, suponemos que todos los dispositivos están conectados a una misma red,
+pero como se hace para poder distinguir computadoras entre distintas redes de internet.
+
+Esto se debe a que todas las direcciones IPs, tiene una parte de red(siendo esta compartida por todas las computadoras de la red), y otra parte para poder distinguir al host(siendo está unica por dispositivo).
+
+
+\begin{figure}[H]
+	\centering
+	\includegraphics[width=0.65\textwidth]{img/08_the_internet_protocol/ipv4_address_structure.png}
+	\label{fig:ipv4_address_structure}
+\end{figure}
 
 \subsubsection{Networks and Hosts}
 
+La dirección lógica IPv4 de 32 bits es jerárquica y se compone de dos partes, la red y el host. En la figura, la parte de red es azul, y la parte principal es roja. Ambas partes son necesarias en una dirección IPv4. Ambas redes tienen la máscara de subred 255.255.255.0. La máscara de subred se utiliza para identificar la red en la que está conectado el host.
+
+Como ejemplo, hay un host con una dirección IPv4 192.168.5.11 con una máscara de subred de 255.255.255.0. Los tres primeros octetos, (192.168.5), identifican la parte de red de la dirección, y el último octeto, (11) identifica el host. Esto se conoce como direccionamiento jerárquico porque la parte de red indica la red en la que se encuentra cada dirección de host única. Los routers solo necesitan saber cómo llegar a cada red, en lugar de tener que conocer la ubicación de cada host individual.
+
+Con el direccionamiento IPv4, pueden existir múltiples redes lógicas en una red física si la parte de red de las direcciones de host de red lógica es diferente. Por ejemplo: tres hosts en una sola red local física tienen la misma porción de red de su dirección IPv4 (192.168.18) y otros tres hosts tienen diferentes porciones de red de sus direcciones IPv4 (192.168.5). Los hosts con el mismo número de red en sus direcciones IPv4 podrán comunicarse entre sí, pero no podrán comunicarse con los otros hosts sin el uso de enrutamiento. En este ejemplo, hay una red física y dos redes lógicas IPv4.
+
+Otro ejemplo de una red jerárquica es el sistema telefónico. Con un número de teléfono, el código de país, el código de área y el intercambio representan la dirección de red y los dígitos restantes representan un número de teléfono local.
+
+\begin{figure}[H]
+	\centering
+	\includegraphics[width=0.8\textwidth]{img/08_the_internet_protocol/networks_and_hosts.png}
+	\label{fig:networks_and_hosts}
+\end{figure}
+
 \subsubsection{Check Your Understanding}
+
+
+\begin{figure}[H]
+	\centering
+	\includegraphics[width=0.8\textwidth]{img/08_the_internet_protocol/question01.png}
+	\label{fig:question01}
+\end{figure}
+\begin{figure}[H]
+	\centering
+	\includegraphics[width=0.8\textwidth]{img/08_the_internet_protocol/question02.png}
+	\label{fig:question02}
+\end{figure}
+\begin{figure}[H]
+	\centering
+	\includegraphics[width=0.8\textwidth]{img/08_the_internet_protocol/question03.png}
+	\label{fig:question03}
+\end{figure}
+\begin{figure}[H]
+	\centering
+	\includegraphics[width=0.8\textwidth]{img/08_the_internet_protocol/question04.png}
+	\label{fig:question04}
+\end{figure}
+\begin{figure}[H]
+	\centering
+	\includegraphics[width=0.8\textwidth]{img/08_the_internet_protocol/question05.png}
+	\label{fig:question05}
+\end{figure}
+
+\subsection{The Internet Protocol Quiz}
+
+\begin{figure}[H]
+	\centering
+	\includegraphics[width=0.48\textwidth]{img/08_the_internet_protocol/evaluation01.png}
+	\includegraphics[width=0.48\textwidth]{img/08_the_internet_protocol/evaluation02.png}
+	\caption{Evaluación Módulo 08 -- Preguntas 01 y 02}
+\end{figure}
+\begin{figure}[H]
+	\centering
+	\includegraphics[width=0.48\textwidth]{img/08_the_internet_protocol/evaluation03.png}
+	\includegraphics[width=0.48\textwidth]{img/08_the_internet_protocol/evaluation04.png}
+	\caption{Evaluación Módulo 08 -- Preguntas 03 y 04}
+\end{figure}
+\begin{figure}[H]
+	\centering
+	\includegraphics[width=0.48\textwidth]{img/08_the_internet_protocol/evaluation05.png}
+	\includegraphics[width=0.48\textwidth]{img/08_the_internet_protocol/evaluation06.png}
+	\caption{Evaluación Módulo 08 -- Preguntas 05 y 06}
+\end{figure}
+\begin{figure}[H]
+	\centering
+	\includegraphics[width=0.48\textwidth]{img/08_the_internet_protocol/evaluation07.png}
+	\includegraphics[width=0.48\textwidth]{img/08_the_internet_protocol/evaluation08.png}
+	\caption{Evaluación Módulo 08 -- Preguntas 07 y 08}
+\end{figure}
+\begin{figure}[H]
+	\centering
+	\includegraphics[width=0.48\textwidth]{img/08_the_internet_protocol/evaluation09.png}
+	\includegraphics[width=0.48\textwidth]{img/08_the_internet_protocol/evaluation10.png}
+	\caption{Evaluación Módulo 08 -- Preguntas 09 y 10}
+\end{figure}
+\begin{figure}[H]
+	\centering
+	\includegraphics[width=0.48\textwidth]{img/08_the_internet_protocol/evaluation11.png}
+	\caption{Evaluación Módulo 08 -- Preguntas 11}
+\end{figure}
+
+
+
 
 \end{document}
