@@ -34,18 +34,55 @@
 \end{csecbox}
 
 \subsection{IPv4 Unicast, Broadcast and Multicast}
-\subsubsection{IPv4 Unicast}
-\subsubsection{Unicast}
+
+Unicast, es cuando un unico dispositivo envia informacion a otro dispositivo dentro de la misma red LAN.
+
 \subsubsection{IPv4 Broadcast}
-\subsubsection{Broadcast}
+
+Broadcast, es cuando un dispositivo envia informacion a todos los dispositivos que se encuentran en la misma LAN.
+
 \subsubsection{IPv4 Multicast}
-\subsubsection{Multicast}
-\subsubsection{Activity}
+En el IPv4 Multicast, es cuando un dispositivo envia un paquete de información, a un grupo de dispositivos
+que esten  subcriptos a un grupo de multicast.
+
+Todos los demás dispositivos que no se encuentren en dicho grupo, ignorarán dichos paquetes.
 
 \subsection{Types of IPv4 addresses}
 
 \subsubsection{Public and Private IPv4 Addresses}
+
+Así como existen, diferentes formas de transmitir un paquete IPv4, también
+se tiene distinto tipos de direcciones IPv4, algunas de estas no se pueden usar
+para salir a internet. y otras en específico para el enrutamiento del internet.
+
+Las direcciones IPv4 públicas son direcciones que se enrutan globalmente
+entre los routers de los proveedores de servicio de inernet(ISP).
+
+Durante los 90, con la introducción de la World Wide Web(WWW),
+se introdujeron las direcciones IPv4 privadas debido al agotamiento del espacio de direcdiones
+privadas.
+
+\begin{table}
+	\begin{center}
+		\begin{tabular}{cc}
+			\toprule
+			Network Address and Prefix & RFC 1918 Private Addresses Range \\
+			\midrule
+			10.0.0.0/8                 & 10.0.0.0 - 10.255.255.255        \\
+			\midrule
+			172.16.0.0/12              & 172.16.0.0 - 172.31.255.255      \\
+			\midrule
+			192.168.0.0/16             & 192.168.0.0 - 192.168.255.255    \\
+			\bottomrule
+		\end{tabular}
+	\end{center}
+	\caption{Las direcciones privadas se definen en el \textbf{RFC 1918}}\label{tab:rfc_1918}
+\end{table}
+
 \subsubsection{Routing to the Internet }
+
+
+
 \subsubsection{Activity - Pass or Block IPv4 addresses}
 \subsubsection{Special Use IPv4 Addresses}
 \subsubsection{Legacy Classsful Addressing}
